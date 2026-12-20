@@ -572,6 +572,36 @@
         const total = y * 12 + (m - 1) + delta;
         return { y: Math.floor(total / 12), m: ((total % 12) + 12) % 12 + 1 };
       }
+      /* Continuous week strip: rows are weeks (Monday-first) counted from the
+         epoch Monday, spanning the engine range 1900-01-01..2100-12-31. */
+      const EPOCH_MS = mondayOfWeekMs(1900, 1, 1);
+      const END_MONDAY_MS = mondayOfWeekMs(2100, 12, 31);
+      const epochRowCount = Math.round((END_MONDAY_MS - EPOCH_MS) / (7 * 86400000)) + 1;
+      function rowIndexOfMs(ms) {
+        return Math.round((ms - EPOCH_MS) / (7 * 86400000));
+      }
+      function rowForMonth(gy, gm) {
+        return rowIndexOfMs(mondayOfWeekMs(gy, gm, 1));
+      }
+      /* The month owning most of the visible rows; a week belongs to the month
+         that has more days in it (center-day rule, matches the 4-vs-3 split). */
+      function dominantMonth(firstRow, rowCount) {
+        const counts = new Map();
+        for (let r = firstRow; r < firstRow + rowCount; r++) {
+          const cell = utcParts(EPOCH_MS + r * 7 * 86400000 + 3 * 86400000);
+          const k = cell.y * 100 + cell.m;
+          counts.set(k, (counts.get(k) || 0) + 1);
+        }
+        let best = null;
+        let bestN = -1;
+        for (const [k, n] of counts) {
+          if (n > bestN) {
+            bestN = n;
+            best = k;
+          }
+        }
+        return best == null ? { y: 1900, m: 1 } : { y: Math.floor(best / 100), m: best % 100 };
+      }
 
       /* ---------------- styles ---------------- */
       const S = {
@@ -609,7 +639,6 @@
         wkHead: { fontSize: 10, textAlign: "center", color: "var(--dsw-alias-label-tertiary)", padding: "4px 0 6px" },
         gridViewport: { overflow: "hidden", height: 252, padding: "0 10px", marginBottom: 6, position: "relative" },
         gridLayer: { position: "absolute", inset: 0 },
-        dayGrid: { display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gridAutoRows: "42px", height: "100%" },
         pickGrid: {
           display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gridAutoRows: "63px",
           height: "100%", gap: 2,
@@ -641,7 +670,14 @@
           "svg",
           { width: 12, height: 12, viewBox: "0 0 12 12", "aria-hidden": "true" },
           React.createElement("path", {
-            d: dir === "left" ? "M7.5 2.5 L4 6 L7.5 9.5" : "M4.5 2.5 L8 6 L4.5 9.5",
+            d:
+              dir === "left"
+                ? "M7.5 2.5 L4 6 L7.5 9.5"
+                : dir === "up"
+                  ? "M2.5 7.5 L6 4 L9.5 7.5"
+                  : dir === "down"
+                    ? "M2.5 4.5 L6 8 L9.5 4.5"
+                    : "M4.5 2.5 L8 6 L4.5 9.5",
             fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round",
           }),
         );
@@ -698,6 +734,66 @@
         const [animDir, setAnimDir] = useState(0);
         const animSeqRef = useRef(0);
 
+        /* ---- continuous week strip state (day zoom) ----
+           targetRow is the destination top row; pos is the eased visual
+           position, so repeated wheel steps accumulate smoothly row by row. */
+        const ROW_H = 42;
+        const VISIBLE_ROWS = 6;
+        const initTopRow = () => rowForMonth(bj.y, bj.m);
+        const [targetRow, setTargetRow] = useState(initTopRow);
+        const [pos, setPos] = useState(initTopRow);
+        const targetRowRef = useRef(targetRow);
+        const posRef = useRef(pos);
+        const lastWheelRef = useRef(0);
+        targetRowRef.current = targetRow;
+        posRef.current = pos;
+
+        const clampRow = useCallback((r) => {
+          const maxTop = Math.max(0, epochRowCount - VISIBLE_ROWS);
+          return Math.min(maxTop, Math.max(0, Math.round(r)));
+        }, []);
+
+        // Ease pos toward targetRow with one persistent rAF loop per target
+        // change. pos itself is deliberately NOT a dependency: re-subscribing
+        // every frame would reset the frame clock and freeze the animation.
+        useEffect(() => {
+          let raf = 0;
+          let last = 0;
+          const step = (ts) => {
+            if (!last) last = ts;
+            const dt = Math.min(48, ts - last);
+            last = ts;
+            const target = targetRowRef.current;
+            const p = posRef.current;
+            const diff = target - p;
+            if (Math.abs(diff) < 0.004) {
+              if (p !== target) {
+                posRef.current = target;
+                setPos(target);
+              }
+              return;
+            }
+            // Exponential ease: ~90% of any step settles in about 180 ms at
+            // 60 fps (factor 0.2/frame). Multi-row arrow pages keep the same
+            // curve, which reads as continuous sliding rather than jumping.
+            const speed = 0.012;
+            const np = p + diff * Math.min(1, speed * dt);
+            posRef.current = np;
+            setPos(np);
+            raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+          return () => cancelAnimationFrame(raf);
+        }, [targetRow]);
+
+        const snapStripToRow = useCallback((row) => {
+          const r = clampRow(row);
+          targetRowRef.current = r;
+          posRef.current = r;
+          setTargetRow(r);
+          setPos(r);
+        }, [clampRow]);
+
         const resetView = useCallback(() => {
           const cur = bjRef.current;
           animSeqRef.current += 1;
@@ -706,7 +802,8 @@
           setSel({ y: cur.y, m: cur.m, d: cur.d });
           setLeaving(null);
           setAnimDir(0);
-        }, []);
+          snapStripToRow(rowForMonth(cur.y, cur.m));
+        }, [snapStripToRow]);
         // Reset the view only on the opening edge, so midnight rollover never
         // yanks the user back while browsing other months.
         useEffect(() => {
@@ -729,15 +826,18 @@
             const v = viewRef.current;
             const z = zoomRef.current;
             if (z === "day") {
-              const n = addMonthsClamped(v.y, v.m, dir);
-              navigate(n.y, n.m, null, dir);
+              // Day zoom is a continuous week strip: arrows page one viewport
+              // (6 rows) in the scroll direction, wheel steps single rows.
+              const r = clampRow(targetRowRef.current + dir * VISIBLE_ROWS);
+              targetRowRef.current = r;
+              setTargetRow(r);
             } else if (z === "month") {
               navigate(v.y + dir, v.m, null, dir);
             } else {
               navigate(v.y + dir * 10, v.m, null, dir);
             }
           },
-          [navigate],
+          [navigate, clampRow],
         );
 
         // Selected day driving the panel header detail; defaults to today.
@@ -761,6 +861,18 @@
             // only page when there is nothing to scroll.
             if (node.scrollHeight > node.clientHeight + 4) return;
             ev.preventDefault();
+            if (zoomRef.current === "day") {
+              // Row-by-row scrolling: each wheel step moves exactly one week
+              // row; the strip eases into place, so a continuous gesture
+              // glides line by line instead of jumping month by month.
+              const nowMs = Date.now();
+              if (nowMs - lastWheelRef.current < 70) return;
+              lastWheelRef.current = nowMs;
+              const r = clampRow(targetRowRef.current + (ev.deltaY > 0 ? 1 : -1));
+              targetRowRef.current = r;
+              setTargetRow(r);
+              return;
+            }
             const nowMs = Date.now();
             if (nowMs - wheelLockRef.current < 140) return;
             wheelLockRef.current = nowMs;
@@ -843,81 +955,106 @@
 
         const monthNames = t("monthNames").split(",");
 
-        // Day grid for a given month: 42 cells starting at the Monday of the
-        // week containing the 1st. Clicking an adjacent-month day navigates
-        // there, like Windows 11.
-        function renderDayGrid(gy, gm) {
-          const startMs = mondayOfWeekMs(gy, gm, 1);
-          const cells = [];
-          for (let i = 0; i < 42; i++) {
-            const cell = utcParts(startMs + i * 86400000);
-            const info = dayInfo(cell.y, cell.m, cell.d);
-            const c = cellCaption(info, t);
-            const isToday = info.key === todayKey;
-            const isSel = info.key === selInfo.key;
-            const other = cell.y !== gy || cell.m !== gm;
-            const dow = new Date(Date.UTC(cell.y, cell.m - 1, cell.d)).getUTCDay();
-            const isWeekend = dow === 0 || dow === 6;
-            const numColor = other
-              ? "var(--dsw-alias-label-tertiary)"
-              : isToday
-                ? "var(--dsw-alias-label-primary-inverted)"
-                : info.off || (isWeekend && !info.work)
+        // Continuous week strip: weeks rendered as rows around the visual
+        // position; the strip slides with translateY so scrolling reads as
+        // line-by-line movement. A day is greyed when it falls outside the
+        // month that owns most visible rows.
+        function renderStrip() {
+          const firstRow = Math.max(0, Math.floor(pos) - 1);
+          const count = Math.ceil(pos - firstRow) + VISIBLE_ROWS + 2;
+          const owner = dominantMonth(firstRow + 1, VISIBLE_ROWS);
+          const rows = [];
+          for (let r = firstRow; r < firstRow + count && r < epochRowCount; r++) {
+            const mondayMs = EPOCH_MS + r * 7 * 86400000;
+            const cells = [];
+            for (let col = 0; col < 7; col++) {
+              const cell = utcParts(mondayMs + col * 86400000);
+              const info = dayInfo(cell.y, cell.m, cell.d);
+              const c = cellCaption(info, t);
+              const isToday = info.key === todayKey;
+              const isSel = info.key === selInfo.key;
+              const other = cell.y !== owner.y || cell.m !== owner.m;
+              const dow = new Date(Date.UTC(cell.y, cell.m - 1, cell.d)).getUTCDay();
+              const isWeekend = dow === 0 || dow === 6;
+              const numColor = other
+                ? "var(--dsw-alias-label-tertiary)"
+                : isToday
+                  ? "var(--dsw-alias-label-primary-inverted)"
+                  : info.off || (isWeekend && !info.work)
+                    ? "var(--dsw-alias-state-error-primary)"
+                    : "var(--dsw-alias-label-primary)";
+              const capColor =
+                c.kind === "festival"
                   ? "var(--dsw-alias-state-error-primary)"
-                  : "var(--dsw-alias-label-primary)";
-            const capColor =
-              c.kind === "festival"
-                ? "var(--dsw-alias-state-error-primary)"
-                : c.kind === "term"
-                  ? "var(--dsw-alias-brand-primary)"
-                  : c.kind === "month"
-                    ? "var(--dsw-alias-label-secondary)"
-                    : "var(--dsw-alias-label-tertiary)";
-            cells.push(React.createElement(
-              "button",
-              {
-                key: "c" + i, type: "button", className: "lc-cell",
-                style: {
-                  ...S.cell, opacity: other ? 0.5 : 1,
-                  boxShadow: isSel ? "inset 0 0 0 1.5px var(--dsw-alias-brand-primary)" : "none",
-                },
-                onClick: () => {
-                  setSel({ y: cell.y, m: cell.m, d: cell.d });
-                  if (other && zoom === "day") {
-                    navigate(cell.y, cell.m, null, cell.y * 100 + cell.m > gy * 100 + gm ? 1 : -1);
-                  }
-                },
-              },
-              React.createElement(
-                "span",
+                  : c.kind === "term"
+                    ? "var(--dsw-alias-brand-primary)"
+                    : c.kind === "month"
+                      ? "var(--dsw-alias-label-secondary)"
+                      : "var(--dsw-alias-label-tertiary)";
+              const capY = cell.y;
+              const capM = cell.m;
+              const capD = cell.d;
+              cells.push(React.createElement(
+                "button",
                 {
+                  key: "c" + col, type: "button", className: "lc-cell",
                   style: {
-                    ...S.dayNum,
-                    color: numColor,
-                    fontWeight: isToday ? 700 : 400,
-                    background: isToday ? "var(--dsw-alias-brand-primary)" : "transparent",
-                    borderRadius: 99, minWidth: 20, textAlign: "center", padding: "0 3px",
+                    ...S.cell, opacity: other ? 0.5 : 1,
+                    boxShadow: isSel ? "inset 0 0 0 1.5px var(--dsw-alias-brand-primary)" : "none",
+                  },
+                  onClick: () => {
+                    // Ignore taps that land right after a scroll gesture —
+                    // a finger/wheel flick ending on a cell is not a pick.
+                    if (Date.now() - lastWheelRef.current < 220) return;
+                    setSel({ y: capY, m: capM, d: capD });
                   },
                 },
-                cell.d,
-              ),
-              React.createElement("span", { style: { ...S.caption, color: capColor } }, c.text),
-              info.off
-                ? React.createElement(
-                    "span",
-                    { style: { ...S.badge, background: "var(--dsw-alias-state-error-primary)", color: "var(--dsw-alias-label-primary-inverted)" } },
-                    t("off"),
-                  )
-                : info.work
+                React.createElement(
+                  "span",
+                  {
+                    style: {
+                      ...S.dayNum,
+                      color: numColor,
+                      fontWeight: isToday ? 700 : 400,
+                      background: isToday ? "var(--dsw-alias-brand-primary)" : "transparent",
+                      borderRadius: 99, minWidth: 20, textAlign: "center", padding: "0 3px",
+                    },
+                  },
+                  cell.d,
+                ),
+                React.createElement("span", { style: { ...S.caption, color: capColor } }, c.text),
+                info.off
                   ? React.createElement(
                       "span",
-                      { style: { ...S.badge, background: "var(--dsw-alias-state-warn-primary)", color: "var(--dsw-alias-label-primary-inverted)" } },
-                      t("work"),
+                      { style: { ...S.badge, background: "var(--dsw-alias-state-error-primary)", color: "var(--dsw-alias-label-primary-inverted)" } },
+                      t("off"),
                     )
-                  : null,
+                  : info.work
+                    ? React.createElement(
+                        "span",
+                        { style: { ...S.badge, background: "var(--dsw-alias-state-warn-primary)", color: "var(--dsw-alias-label-primary-inverted)" } },
+                        t("work"),
+                      )
+                    : null,
+              ));
+            }
+            rows.push(React.createElement(
+              "div",
+              { key: "r" + r, style: { display: "grid", gridTemplateColumns: "repeat(7, 1fr)", height: ROW_H } },
+              cells,
             ));
           }
-          return React.createElement("div", { style: S.dayGrid }, cells);
+          return React.createElement(
+            "div",
+            {
+              style: {
+                position: "absolute", left: 0, right: 0, top: 0,
+                transform: "translateY(" + (firstRow - pos) * ROW_H + "px)",
+                willChange: "transform",
+              },
+            },
+            rows,
+          );
         }
 
         // Month picker for a year (4x3); clicking a month zooms back to days.
@@ -945,6 +1082,7 @@
                   setAnimDir(0);
                   setView({ y: gy, m });
                   setZoom("day");
+                  snapStripToRow(rowForMonth(gy, m));
                 },
               },
               monthNames[m - 1] || String(m),
@@ -994,8 +1132,12 @@
         function renderGrid(gy, gm, gz) {
           if (gz === "month") return renderMonthGrid(gy);
           if (gz === "year") return renderYearGrid(gy);
-          return renderDayGrid(gy, gm);
+          return renderStrip();
         }
+
+        // In day zoom the title follows the month owning most visible rows of
+        // the strip; in the pickers it names the zoom level as before.
+        const dayTitleMonth = dominantMonth(Math.round(targetRow), VISIBLE_ROWS);
 
         const panel = open
           ? React.createElement(
@@ -1029,7 +1171,7 @@
                     },
                   },
                   zoom === "day"
-                    ? t("monthTitle", { year: view.y, month: pad(view.m) })
+                    ? t("monthTitle", { year: dayTitleMonth.y, month: pad(dayTitleMonth.m) })
                     : zoom === "month"
                       ? t("yearTitle", { year: view.y })
                       : t("decadeTitle", {
@@ -1051,12 +1193,12 @@
                 React.createElement(
                   "button",
                   { type: "button", style: { ...S.navBtn, padding: "4px 6px" }, className: "lc-nav-btn", "aria-label": t("prevMonth"), onClick: () => pageBy(-1) },
-                  React.createElement(Chevron, { dir: "left" }),
+                  React.createElement(Chevron, { dir: zoom === "day" ? "up" : "left" }),
                 ),
                 React.createElement(
                   "button",
                   { type: "button", style: { ...S.navBtn, padding: "4px 6px" }, className: "lc-nav-btn", "aria-label": t("nextMonth"), onClick: () => pageBy(1) },
-                  React.createElement(Chevron, { dir: "right" }),
+                  React.createElement(Chevron, { dir: zoom === "day" ? "down" : "right" }),
                 ),
               ),
               zoom === "day"

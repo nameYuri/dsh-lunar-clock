@@ -12,9 +12,9 @@
 
 - **右下角时钟小部件**：HH:MM 实时时间 + 日期、星期、当天农历/节日
 - **Win11 式三级缩放日历**：
-  - 日视图：6×7 月历，每格标注农历日、节日、二十四节气
+  - 日视图：连续周条带月历，滚轮**一行一行滑动**（逐周缓动），每格标注农历日、节日、二十四节气；标题跟随可见行中的主导月份
   - 点标题「2026年12月」→ 月选择（4×3），再点 → 年选择（本年代 ±1）
-  - 滚轮与箭头按当前层级翻页（月 / 年 / 十年），翻页带方向滑入滑出动画
+  - 月/年选择层用滚轮与箭头翻页（年 / 十年）；日视图箭头一次翻一屏（6 行）
 - **国务院放假调休标记**：休/班角标，数据照录国办发明电〔2024〕12号、〔2025〕7号、〔2026〕10号原文（覆盖 2025–2027 年 10 月）
 - **近期假期倒计时**（面板底部）
 - **点任意日期查看详情**：面板头部切换为该日的完整农历、节气、干支生肖年
@@ -36,7 +36,7 @@ git+https://github.com/nameYuri/dsh-lunar-clock.git
 ### 使用
 
 - 时钟固定在界面右下角；点击展开/收起日历面板（Esc 或点击外部关闭）
-- 面板内滚轮 = 翻页；点灰色邻月日期会选中并跳到该月
+- 面板内滚轮 = 逐行滚动日历；点任意日期查看详情（灰色的邻月日期只是参照，点击只选中不跳动）
 - 「今天」按钮回到当月当天
 - 关闭插件后浮层完全移除，不留后台任务
 
@@ -72,9 +72,9 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin tha
 
 - **Bottom-right clock pill**: live HH:MM time plus date, weekday and today's lunar caption
 - **Win11-style zoomable calendar**:
-  - Day view: 6×7 month grid with lunar day captions, festivals and the 24 solar terms
+  - Day view: continuous week-strip calendar — the wheel scrolls **row by row** with eased snapping; lunar captions, festivals and the 24 solar terms on every cell; the title follows the month owning most visible rows
   - Click the title ("December 2026") → month picker (4×3) → year picker (decade ±1)
-  - Mouse wheel and arrows page by month / year / decade depending on the zoom level, with directional slide animations
+  - In the pickers, wheel and arrows page by year / decade; in the day strip the arrows page one screen (6 rows)
 - **Official PRC holiday adjustments**: 休/班 (off/work) corner badges, transcribed verbatim from the State Council notices 国办发明电〔2024〕12号, 〔2025〕7号 and 〔2026〕10号 (covering 2025 through October 2027)
 - **Upcoming-holiday countdowns** at the panel footer
 - **Click any day for details**: the header switches to that day's full lunar date, solar term and ganzhi/zodiac year
@@ -96,7 +96,7 @@ Requires DSH ≥ 0.3.0-rc.4 (declared in `engines.dsh`).
 ### Usage
 
 - The clock sits at the bottom-right corner; click it to expand/collapse the panel (Esc or clicking outside closes it)
-- Scrolling inside the panel pages the calendar; clicking a greyed adjacent-month day selects it and navigates there
+- Scrolling inside the panel glides the calendar row by row; clicking any day shows its details (greyed adjacent-month days are reference only — clicking one just selects it, nothing jumps)
 - The "Today" button returns to the current month and day
 - Disabling the plugin removes the overlay completely; no background task remains
 
