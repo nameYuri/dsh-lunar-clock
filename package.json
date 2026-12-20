@@ -1,0 +1,37 @@
+{
+  "name": "dsh-lunar-clock",
+  "version": "1.0.0",
+  "description": "Windows-11-style taskbar clock and lunar calendar panel for DeepSeek Harness: live clock, Chinese lunar dates, solar terms, festivals and official PRC holiday/workday marks.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nameYuri/dsh-lunar-clock.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "calendar",
+    "lunar-calendar",
+    "chinese-calendar",
+    "clock"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

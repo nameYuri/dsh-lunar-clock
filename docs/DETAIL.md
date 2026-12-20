@@ -1,0 +1,1 @@
+![A clock pill at the bottom-right corner expands into a calendar panel showing a month grid with lunar captions under each day, holiday and workday badges, a highlighted today, and upcoming-holiday countdown rows.](preview.svg)

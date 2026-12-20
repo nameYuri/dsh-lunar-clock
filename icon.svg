@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <!-- calendar body -->
+  <rect x="6" y="8" width="24" height="21" rx="4" fill="#4c6ef5"/>
+  <rect x="6" y="8" width="24" height="21" rx="4" fill="url(#calGrad)" fill-opacity="0.25"/>
+  <!-- page -->
+  <rect x="8.5" y="12.5" width="19" height="14" rx="2.4" fill="#eef1fd"/>
+  <!-- binder rings -->
+  <rect x="12" y="5.5" width="3" height="6" rx="1.5" fill="#33407a"/>
+  <rect x="21" y="5.5" width="3" height="6" rx="1.5" fill="#33407a"/>
+  <!-- crescent moon cut out of the page -->
+  <path d="M17.4 16.2a4.6 4.6 0 1 0 4.9 7.4 5.4 5.4 0 1 1-4.9-7.4z" fill="#f0b429" fill-rule="evenodd"/>
+  <!-- date ticks -->
+  <rect x="11.2" y="21.6" width="2.2" height="2.2" rx="1.1" fill="#b6c0f2"/>
+  <rect x="11.2" y="17.8" width="2.2" height="2.2" rx="1.1" fill="#b6c0f2"/>
+  <defs>
+    <linearGradient id="calGrad" x1="6" y1="8" x2="30" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1b2a6b" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+</svg>

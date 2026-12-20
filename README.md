@@ -1,0 +1,111 @@
+# dsh-lunar-clock · 农历时钟日历
+
+[English](#english) · [中文](#中文)
+
+---
+
+## 中文
+
+一个 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 插件：在界面右下角放一个仿 Windows 任务栏的时钟，实时显示时间与当天农历；点击展开一个 **Windows 11 风格的三级缩放日历**。
+
+### 功能
+
+- **右下角时钟小部件**：HH:MM 实时时间 + 日期、星期、当天农历/节日
+- **Win11 式三级缩放日历**：
+  - 日视图：6×7 月历，每格标注农历日、节日、二十四节气
+  - 点标题「2026年12月」→ 月选择（4×3），再点 → 年选择（本年代 ±1）
+  - 滚轮与箭头按当前层级翻页（月 / 年 / 十年），翻页带方向滑入滑出动画
+- **国务院放假调休标记**：休/班角标，数据照录国办发明电〔2024〕12号、〔2025〕7号、〔2026〕10号原文（覆盖 2025–2027 年 10 月）
+- **近期假期倒计时**（面板底部）
+- **点任意日期查看详情**：面板头部切换为该日的完整农历、节气、干支生肖年
+- 农历与节气由天文算法本地计算（1900–2100 年），**不联网、不读写任何数据**
+- 中英双语界面，跟随宿主语言
+
+### 安装
+
+在 DeepSeek Harness 的 **插件（Plugins）** 页面添加插件，填入安装来源：
+
+```
+git+https://github.com/nameYuri/dsh-lunar-clock.git
+```
+
+或在会话中让 Agent 执行 `plugin_manager install_bundle` 并传入上面的地址。
+
+要求 DSH 版本 ≥ 0.3.0-rc.4（`engines.dsh` 已声明）。
+
+### 使用
+
+- 时钟固定在界面右下角；点击展开/收起日历面板（Esc 或点击外部关闭）
+- 面板内滚轮 = 翻页；点灰色邻月日期会选中并跳到该月
+- 「今天」按钮回到当月当天
+- 关闭插件后浮层完全移除，不留后台任务
+
+### 数据与准确性
+
+- 农历月与二十四节气：天文算法本地计算，1900–2100 年有效
+- 放假调休：照录国务院三份官方通知原文；2027 年 10 月之后暂无数据（官方通知每年 11 月发布，届时欢迎 PR）
+- `dev/` 下有引擎锚点测试（18 项）、节假日数据断言（29 项）、日历数学测试（13 项），用 Node 直接运行即可，例如：
+  `node dev/test-inline.cjs`
+
+### 目录结构
+
+```
+client.js          界面与全部交互（单文件自包含，无构建步骤）
+index.js           Host 侧入口
+cordis.patch.yml   插件注册补丁
+locale/            中英文案与插件管理器元数据
+docs/              详情页文档与预览图
+dev/               开发测试脚本（不随包分发）
+```
+
+### License
+
+MIT © nameYuri
+
+---
+
+## English
+
+A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that adds a Windows-taskbar-style clock at the bottom-right corner showing the live time and today's Chinese lunar date, expanding into a **Windows 11 style three-level zoom calendar**.
+
+### Features
+
+- **Bottom-right clock pill**: live HH:MM time plus date, weekday and today's lunar caption
+- **Win11-style zoomable calendar**:
+  - Day view: 6×7 month grid with lunar day captions, festivals and the 24 solar terms
+  - Click the title ("December 2026") → month picker (4×3) → year picker (decade ±1)
+  - Mouse wheel and arrows page by month / year / decade depending on the zoom level, with directional slide animations
+- **Official PRC holiday adjustments**: 休/班 (off/work) corner badges, transcribed verbatim from the State Council notices 国办发明电〔2024〕12号, 〔2025〕7号 and 〔2026〕10号 (covering 2025 through October 2027)
+- **Upcoming-holiday countdowns** at the panel footer
+- **Click any day for details**: the header switches to that day's full lunar date, solar term and ganzhi/zodiac year
+- Lunar months and solar terms are computed locally with astronomical algorithms (valid 1900–2100); **no network, no data access**
+- Bilingual UI (zh/en) following the host locale
+
+### Installation
+
+In DeepSeek Harness, open **Plugins** and add a plugin with this source:
+
+```
+git+https://github.com/nameYuri/dsh-lunar-clock.git
+```
+
+or ask the agent in a session to run `plugin_manager install_bundle` with that URL.
+
+Requires DSH ≥ 0.3.0-rc.4 (declared in `engines.dsh`).
+
+### Usage
+
+- The clock sits at the bottom-right corner; click it to expand/collapse the panel (Esc or clicking outside closes it)
+- Scrolling inside the panel pages the calendar; clicking a greyed adjacent-month day selects it and navigates there
+- The "Today" button returns to the current month and day
+- Disabling the plugin removes the overlay completely; no background task remains
+
+### Data and accuracy
+
+- Lunar months and solar terms: computed locally by astronomical algorithms, accurate for 1900–2100
+- Holiday adjustments: verbatim transcripts of the official State Council notices; nothing after October 2027 exists yet (notices are published every November — PRs welcome then)
+- `dev/` contains engine anchor tests (18), holiday-data assertions (29) and calendar-math tests (13), runnable with plain Node, e.g. `node dev/test-inline.cjs`
+
+### License
+
+MIT © nameYuri

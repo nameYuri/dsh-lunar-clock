@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lunar clock calendar",
+    "description": "Adds a Windows-taskbar-style clock at the bottom-right corner showing the live time and today's Chinese lunar date. Click it to expand a calendar panel: a Gregorian month grid with lunar dates, the 24 solar terms, traditional festivals, official Chinese holiday/workday adjustment marks for 2025–2027 (transcribed verbatim from the State Council notices 国办发明电〔2024〕12号, 〔2025〕7号 and 〔2026〕10号), and countdowns to upcoming holidays. Lunar months and solar terms are computed locally with astronomical algorithms accurate for 1900–2100; the plugin never reads or sends any data. Turning the plugin off removes the overlay completely and leaves no background task.",
+    "detail": "docs/DETAIL.md"
+  }
+}
