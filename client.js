@@ -686,36 +686,73 @@
          "auto" follows the calendar: deep winter snow near Christmas, red
          and gold lanterns around Spring Festival, a moonlit night near
          Mid-Autumn, festive red for the National Day week, classic blue
-         otherwise. accent drives highlights, offRed the holiday/weekend
-         numerals, bg the panel backdrop. */
+         otherwise. Each themed skin defines a complete high-contrast palette
+         independent of the host light/dark mode; classic leaves them null to
+         inherit DSH theme tokens cleanly. */
       const SKINS = {
         classic: {
           labelZh: "经典", labelEn: "Classic", dot: "#4c6ef5",
-          accent: null, offRed: null, bg: null, textSoft: null, deco: null,
+          accent: null, accentFg: null, accentSoft: null, accentGlow: null,
+          offRed: null, badgeBg: null, badgeFg: null, workBg: null, workFg: null,
+          bg: null, triggerBg: null, surfaceBg: null, hoverBg: null,
+          divider: null, panelBorder: null, shadow: null,
+          textMain: null, textSoft: null, textMuted: null, deco: null,
         },
         christmas: {
           labelZh: "圣诞", labelEn: "Christmas", dot: "#2f9e44",
-          accent: "#2f9e44", offRed: "#e03131",
-          bg: "linear-gradient(180deg, #122b21 0%, #1a3a2e 100%)",
-          textSoft: "#b8d4c6", deco: "snow",
+          accent: "#52cf72", accentFg: "#0a2217",
+          accentSoft: "rgba(82, 207, 114, 0.20)", accentGlow: "rgba(82, 207, 114, 0.34)",
+          offRed: "#ff8787", badgeBg: "#d63939", badgeFg: "#ffffff",
+          workBg: "#f59f00", workFg: "#1a1200",
+          bg: "radial-gradient(120% 75% at 88% 0%, rgba(255, 224, 130, 0.14) 0%, transparent 54%), linear-gradient(170deg, #0f2920 0%, #15382b 55%, #0c2119 100%)",
+          triggerBg: "linear-gradient(135deg, #123125 0%, #1a4435 100%)",
+          surfaceBg: "rgba(255, 255, 255, 0.06)", hoverBg: "rgba(255, 255, 255, 0.11)",
+          divider: "rgba(200, 235, 215, 0.11)", panelBorder: "rgba(150, 218, 178, 0.24)",
+          shadow: "0 18px 46px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(150, 218, 178, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+          textMain: "#f2f8f4", textSoft: "#bdd8c9", textMuted: "rgba(189, 216, 201, 0.64)",
+          deco: "snow",
         },
         spring: {
           labelZh: "春节", labelEn: "Spring Festival", dot: "#c92a2a",
-          accent: "#f08c00", offRed: "#ffe066",
-          bg: "linear-gradient(180deg, #5c0f0f 0%, #7a1e1e 100%)",
-          textSoft: "#f0c9a8", deco: "lanterns",
+          accent: "#f5b942", accentFg: "#3b0a0d",
+          accentSoft: "rgba(245, 185, 66, 0.20)", accentGlow: "rgba(245, 185, 66, 0.36)",
+          offRed: "#ffd866", badgeBg: "#f5b942", badgeFg: "#3b0a0d",
+          workBg: "rgba(255, 240, 220, 0.22)", workFg: "#fff6ec",
+          bg: "radial-gradient(110% 70% at 86% 0%, rgba(255, 212, 59, 0.22) 0%, transparent 56%), linear-gradient(170deg, #5a0e12 0%, #7d181c 56%, #490a0e 100%)",
+          triggerBg: "linear-gradient(135deg, #651115 0%, #8a1d21 100%)",
+          surfaceBg: "rgba(0, 0, 0, 0.18)", hoverBg: "rgba(255, 224, 165, 0.13)",
+          divider: "rgba(255, 216, 150, 0.15)", panelBorder: "rgba(245, 185, 66, 0.28)",
+          shadow: "0 18px 46px rgba(24, 0, 2, 0.54), 0 0 0 1px rgba(245, 185, 66, 0.28), inset 0 1px 0 rgba(255, 224, 170, 0.18)",
+          textMain: "#fff5eb", textSoft: "#f3d1b6", textMuted: "rgba(243, 209, 182, 0.64)",
+          deco: "lanterns",
         },
         midautumn: {
           labelZh: "中秋", labelEn: "Mid-Autumn", dot: "#1971c2",
-          accent: "#ffd43b", offRed: "#ff8787",
-          bg: "linear-gradient(180deg, #0b1e3a 0%, #14315c 100%)",
-          textSoft: "#a8c4e8", deco: "moon",
+          accent: "#f7cf52", accentFg: "#0f1e36",
+          accentSoft: "rgba(247, 207, 82, 0.19)", accentGlow: "rgba(247, 207, 82, 0.36)",
+          offRed: "#ff9b9b", badgeBg: "#d63e3e", badgeFg: "#ffffff",
+          workBg: "#f59f00", workFg: "#1a1200",
+          bg: "radial-gradient(110% 72% at 86% 4%, rgba(255, 226, 130, 0.20) 0%, transparent 52%), linear-gradient(170deg, #09172e 0%, #102a52 55%, #071224 100%)",
+          triggerBg: "linear-gradient(135deg, #0c203e 0%, #163666 100%)",
+          surfaceBg: "rgba(255, 255, 255, 0.06)", hoverBg: "rgba(180, 212, 255, 0.11)",
+          divider: "rgba(180, 212, 255, 0.12)", panelBorder: "rgba(247, 207, 82, 0.24)",
+          shadow: "0 18px 46px rgba(0, 6, 18, 0.54), 0 0 0 1px rgba(247, 207, 82, 0.24), inset 0 1px 0 rgba(255, 240, 195, 0.14)",
+          textMain: "#f0f5fc", textSoft: "#b5cbe6", textMuted: "rgba(181, 203, 230, 0.62)",
+          deco: "moon",
         },
         national: {
           labelZh: "国庆", labelEn: "National Day", dot: "#e03131",
-          accent: "#ffd43b", offRed: "#ffe066",
-          bg: "linear-gradient(180deg, #7a1e1e 0%, #962424 100%)",
-          textSoft: "#f0c9a8", deco: null,
+          accent: "#ffd43b", accentFg: "#3d0c0e",
+          accentSoft: "rgba(255, 212, 59, 0.20)", accentGlow: "rgba(255, 212, 59, 0.36)",
+          offRed: "#ffe066", badgeBg: "#ffd43b", badgeFg: "#3d0c0e",
+          workBg: "rgba(255, 240, 220, 0.22)", workFg: "#fff6ec",
+          bg: "radial-gradient(120% 72% at 86% 0%, rgba(255, 212, 59, 0.20) 0%, transparent 55%), linear-gradient(170deg, #6d1418 0%, #921f23 54%, #570e12 100%)",
+          triggerBg: "linear-gradient(135deg, #75161a 0%, #9b2226 100%)",
+          surfaceBg: "rgba(0, 0, 0, 0.16)", hoverBg: "rgba(255, 224, 150, 0.13)",
+          divider: "rgba(255, 224, 150, 0.16)", panelBorder: "rgba(255, 212, 59, 0.28)",
+          shadow: "0 18px 46px rgba(24, 0, 2, 0.52), 0 0 0 1px rgba(255, 212, 59, 0.28), inset 0 1px 0 rgba(255, 225, 170, 0.16)",
+          textMain: "#fff6ee", textSoft: "#f5d4bc", textMuted: "rgba(245, 212, 188, 0.64)",
+          deco: "stars",
         },
       };
       const SKIN_ORDER = ["auto", "classic", "christmas", "spring", "midautumn", "national"];
@@ -887,70 +924,118 @@
       const S = {
         trigger: {
           position: "fixed", right: 16, bottom: 14, zIndex: 110,
-          display: "flex", flexDirection: "column", alignItems: "center", gap: 1,
-          padding: "6px 14px", border: "none", borderRadius: 100, cursor: "pointer",
-          color: "var(--dsw-alias-label-primary)",
-          background: "var(--dsw-alias-button-floating-fill)",
-          boxShadow: "0 2px 12px rgba(0,0,0,0.18), 0 0 0 1px var(--dsw-alias-border-l1)",
+          display: "flex", alignItems: "center", gap: 9,
+          padding: "6px 14px 6px 11px", border: "none", borderRadius: 999, cursor: "pointer",
+          backdropFilter: "blur(16px) saturate(1.4)",
+          WebkitBackdropFilter: "blur(16px) saturate(1.4)",
           fontFamily: "inherit", userSelect: "none", WebkitUserSelect: "none",
+          transition: "transform 0.16s cubic-bezier(0.22,1,0.36,1), box-shadow 0.16s ease, background 0.2s ease",
         },
-        triggerTime: { fontSize: 14, fontWeight: 600, lineHeight: "18px", letterSpacing: 0.3, fontVariantNumeric: "tabular-nums" },
-        triggerDate: { fontSize: 10, lineHeight: "13px", color: "var(--dsw-alias-label-secondary)", whiteSpace: "nowrap" },
+        triggerIcon: {
+          width: 24, height: 24, borderRadius: "50%",
+          display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
+        },
+        triggerCol: { display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 0.5 },
+        triggerTime: { fontSize: 14, fontWeight: 700, lineHeight: "17px", letterSpacing: 0.2, fontVariantNumeric: "tabular-nums" },
+        triggerDate: { fontSize: 10, lineHeight: "13px", whiteSpace: "nowrap" },
         panel: {
-          position: "fixed", right: 16, bottom: 78, zIndex: 111, width: 336,
+          position: "fixed", right: 16, bottom: 78, zIndex: 111, width: 344,
           maxWidth: "calc(100vw - 32px)", boxSizing: "border-box",
-          maxHeight: "calc(100vh - 100px)", overflowX: "hidden", overflowY: "auto",
-          borderRadius: 16,
-          background: "var(--dsw-alias-bg-overlay)",
-          boxShadow: "0 8px 32px rgba(0,0,0,0.28), 0 0 0 1px var(--dsw-alias-border-l1)",
-          color: "var(--dsw-alias-label-primary)", fontFamily: "inherit",
+          maxHeight: "calc(100vh - 96px)", overflow: "hidden",
+          display: "flex", flexDirection: "column",
+          borderRadius: 18,
+          backdropFilter: "blur(20px) saturate(1.3)",
+          WebkitBackdropFilter: "blur(20px) saturate(1.3)",
+          fontFamily: "inherit",
           userSelect: "none", WebkitUserSelect: "none",
+          transformOrigin: "bottom right",
         },
-        head: { padding: "14px 16px 10px", borderBottom: "1px solid var(--dsw-alias-border-l1)" },
-        headDate: { fontSize: 15, fontWeight: 600, lineHeight: "20px" },
-        headLunar: { fontSize: 12, lineHeight: "17px", color: "var(--dsw-alias-label-secondary)", marginTop: 2 },
-        nav: { display: "flex", alignItems: "center", padding: "8px 10px 4px", gap: 4 },
-        navTitle: { flex: 1, fontSize: 13, fontWeight: 600, paddingLeft: 6, fontVariantNumeric: "tabular-nums", textAlign: "left" },
+        panelScroll: {
+          position: "relative", zIndex: 2, flex: 1, minHeight: 0,
+          overflowX: "hidden", overflowY: "auto",
+        },
+        head: { padding: "13px 16px 10px" },
+        headTopRow: { display: "flex", alignItems: "center", gap: 8 },
+        headDate: { fontSize: 16, fontWeight: 700, lineHeight: "22px", letterSpacing: -0.2, fontVariantNumeric: "tabular-nums" },
+        headWeekPill: {
+          fontSize: 10.5, fontWeight: 600, lineHeight: "16px", padding: "1px 7px",
+          borderRadius: 999, flexShrink: 0,
+        },
+        headSubRow: { display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginTop: 4 },
+        headLunar: { fontSize: 12, lineHeight: "16px" },
+        headTermPill: {
+          fontSize: 10, fontWeight: 600, lineHeight: "15px", padding: "0 6px", borderRadius: 999,
+        },
+        nav: { display: "flex", alignItems: "center", padding: "8px 12px 4px", gap: 4 },
+        navTitle: {
+          flex: 1, display: "flex", alignItems: "center", gap: 4,
+          fontSize: 13.5, fontWeight: 700, padding: "4px 6px",
+          fontVariantNumeric: "tabular-nums", textAlign: "left",
+        },
         navBtn: {
-          border: "none", background: "transparent", color: "var(--dsw-alias-label-secondary)",
-          cursor: "pointer", fontSize: 12, borderRadius: 6, padding: "4px 8px", fontFamily: "inherit",
+          border: "none", background: "transparent",
+          cursor: "pointer", fontSize: 12, borderRadius: 8, padding: "4px 8px", fontFamily: "inherit",
+          transition: "background 0.14s ease, color 0.14s ease, transform 0.1s ease",
         },
-        grid: { display: "grid", gridTemplateColumns: "repeat(7, 1fr)", padding: "4px 10px 6px" },
-        wkHead: { fontSize: 10, textAlign: "center", color: "var(--dsw-alias-label-tertiary)", padding: "4px 0 6px" },
-        gridViewport: { overflow: "hidden", height: 252, padding: "0 10px", marginBottom: 6, position: "relative" },
-        gridLayer: { position: "absolute", inset: 0 },
+        navTodayBtn: {
+          fontSize: 11, fontWeight: 600, padding: "3px 9px", borderRadius: 999,
+        },
+        navArrowBtn: {
+          width: 26, height: 26, padding: 0,
+          display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8,
+        },
+        grid: { display: "grid", gridTemplateColumns: "repeat(7, 1fr)", padding: "2px 10px 4px" },
+        wkHead: { fontSize: 10.5, fontWeight: 600, textAlign: "center", padding: "3px 0 4px" },
+        gridViewport: { overflow: "hidden", height: 240, position: "relative", marginBottom: 4 },
+        gridLayer: { position: "absolute", left: 10, right: 10, top: 0, bottom: 0 },
         pickGrid: {
-          display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gridAutoRows: "63px",
-          height: "100%", gap: 2,
+          display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gridAutoRows: "54px",
+          height: "100%", gap: 6, alignContent: "center",
         },
         pickCell: {
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 13, borderRadius: 8, fontVariantNumeric: "tabular-nums",
+          fontSize: 13, fontWeight: 500, borderRadius: 10, fontVariantNumeric: "tabular-nums",
+          transition: "background 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease",
         },
         cell: {
           position: "relative", display: "flex", flexDirection: "column", alignItems: "center",
-          minHeight: 40, padding: "4px 0 3px", borderRadius: 8,
+          justifyContent: "center", height: 40, padding: "1px 0", borderRadius: 9,
+          transition: "background 0.13s ease, box-shadow 0.13s ease, opacity 0.15s ease",
         },
-        dayNum: { fontSize: 13, lineHeight: "17px", fontVariantNumeric: "tabular-nums" },
-        caption: { fontSize: 9, lineHeight: "12px", whiteSpace: "nowrap" },
+        dayNum: {
+          fontSize: 13, lineHeight: "20px", minWidth: 22, height: 20,
+          textAlign: "center", borderRadius: 999, padding: "0 3px",
+          fontVariantNumeric: "tabular-nums", transition: "transform 0.14s ease",
+        },
+        caption: { fontSize: 9, lineHeight: "11px", whiteSpace: "nowrap", marginTop: 1, letterSpacing: -0.1 },
         badge: {
-          position: "absolute", top: 1, right: 1, fontSize: 8, lineHeight: "11px",
-          padding: "0 2px", borderRadius: 4,
+          position: "absolute", top: 2, right: 2, fontSize: 8, fontWeight: 700,
+          lineHeight: "12px", padding: "0 3px", borderRadius: 4,
         },
-        foot: { borderTop: "1px solid var(--dsw-alias-border-l1)", padding: "10px 16px 12px" },
-        footTitle: { fontSize: 11, color: "var(--dsw-alias-label-tertiary)", marginBottom: 6 },
-        quote: { borderTop: "1px solid var(--dsw-alias-border-l1)", padding: "10px 16px 12px" },
-        quoteTop: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 5 },
-        quoteText: { fontSize: 12.5, lineHeight: 1.55, color: "var(--dsw-alias-label-secondary)" },
-        quoteSrc: { fontSize: 11, color: "var(--dsw-alias-label-tertiary)", marginTop: 4, textAlign: "right" },
+        footCard: { margin: "4px 12px 0", padding: "7px 11px", borderRadius: 12 },
+        footTitle: { fontSize: 10.5, fontWeight: 600, letterSpacing: 0.3, marginBottom: 4 },
+        footRow: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, fontSize: 11.5, lineHeight: "20px" },
+        footName: { fontWeight: 600, flexShrink: 0 },
+        footRange: { fontSize: 10.5, flex: 1, textAlign: "right", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
+        footCount: { fontSize: 10, fontWeight: 600, flexShrink: 0, whiteSpace: "nowrap", padding: "1px 6px", borderRadius: 999, lineHeight: "15px" },
+        quoteCard: { margin: "7px 12px 0", padding: "8px 11px 7px 12px", borderRadius: 12 },
+        quoteTop: { display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 3 },
+        quoteText: {
+          fontSize: 12.5, lineHeight: 1.55,
+          fontFamily: "\"Noto Serif SC\", \"Songti SC\", \"STSong\", \"PMingLiU\", Georgia, serif",
+        },
+        quoteSrc: { fontSize: 10.5, marginTop: 4, textAlign: "right", opacity: 0.85 },
         quoteBtn: {
           appearance: "none", border: 0, background: "none", font: "inherit", cursor: "pointer",
-          fontSize: 11, color: "var(--dsw-alias-label-tertiary)", padding: "2px 6px", borderRadius: 6,
+          fontSize: 10.5, padding: "2px 6px", borderRadius: 999,
+          display: "inline-flex", alignItems: "center", gap: 3,
+          transition: "background 0.14s ease, color 0.14s ease",
         },
-        footRow: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: 12, lineHeight: "19px" },
-        footName: { fontWeight: 600, flexShrink: 0 },
-        footRange: { color: "var(--dsw-alias-label-secondary)", fontSize: 11, flex: 1, textAlign: "right", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
-        footCount: { color: "var(--dsw-alias-brand-primary)", fontSize: 11, fontWeight: 600, flexShrink: 0, whiteSpace: "nowrap" },
+        skinRow: {
+          display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8,
+          margin: "8px 12px 0", padding: "8px 2px 10px",
+        },
+        skinRight: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 },
       };
 
       function Chevron({ dir }) {
@@ -966,8 +1051,89 @@
                   : dir === "down"
                     ? "M2.5 4.5 L6 8 L9.5 4.5"
                     : "M4.5 2.5 L8 6 L4.5 9.5",
-            fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round",
+            fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round",
           }),
+        );
+      }
+
+      function RefreshIcon() {
+        return React.createElement(
+          "svg",
+          { width: 11, height: 11, viewBox: "0 0 16 16", "aria-hidden": "true" },
+          React.createElement("path", {
+            d: "M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3",
+            fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round",
+          }),
+        );
+      }
+
+      function TriggerBadgeIcon({ skinKey, accent }) {
+        if (skinKey === "christmas") {
+          return React.createElement(
+            "svg",
+            { width: 14, height: 14, viewBox: "0 0 16 16", "aria-hidden": "true" },
+            React.createElement("path", {
+              d: "M8 1.5v13M2.4 4.8l11.2 6.4M13.6 4.8L2.4 11.2M6.4 3l1.6 1.3L9.6 3M6.4 13l1.6-1.3L9.6 13",
+              fill: "none", stroke: "#eef8f2", strokeWidth: 1.35, strokeLinecap: "round", strokeLinejoin: "round",
+            }),
+          );
+        }
+        if (skinKey === "spring") {
+          return React.createElement(
+            "svg",
+            { width: 14, height: 14, viewBox: "0 0 16 16", "aria-hidden": "true" },
+            React.createElement("rect", { x: 5.5, y: 1.5, width: 5, height: 1.8, rx: 0.7, fill: "#f5b942" }),
+            React.createElement("ellipse", { cx: 8, cy: 7.8, rx: 4.5, ry: 4.3, fill: "#e03131", stroke: "#f5b942", strokeWidth: 1 }),
+            React.createElement("path", { d: "M8 12.1v2.6", stroke: "#f5b942", strokeWidth: 1.3, strokeLinecap: "round" }),
+          );
+        }
+        if (skinKey === "midautumn") {
+          return React.createElement(
+            "svg",
+            { width: 14, height: 14, viewBox: "0 0 16 16", "aria-hidden": "true" },
+            React.createElement("path", {
+              d: "M9.6 2.1a5.8 5.8 0 1 0 4.3 9.7 5 5 0 1 1-4.3-9.7z",
+              fill: "#f7cf52",
+            }),
+          );
+        }
+        if (skinKey === "national") {
+          return React.createElement(
+            "svg",
+            { width: 14, height: 14, viewBox: "0 0 16 16", "aria-hidden": "true" },
+            React.createElement("path", {
+              d: "M8 1.8l1.8 3.9 4.2.5-3.1 2.9.8 4.2L8 11.2l-3.7 2.1.8-4.2L2 6.2l4.2-.5z",
+              fill: "#ffd43b",
+            }),
+          );
+        }
+        return React.createElement(
+          "svg",
+          { width: 13, height: 13, viewBox: "0 0 16 16", "aria-hidden": "true" },
+          React.createElement("rect", { x: 2, y: 3.2, width: 12, height: 10.8, rx: 2.4, fill: "none", stroke: accent, strokeWidth: 1.5 }),
+          React.createElement("path", { d: "M5 1.8v2.6M11 1.8v2.6M2.2 6.8h11.6", stroke: accent, strokeWidth: 1.4, strokeLinecap: "round" }),
+        );
+      }
+
+      function LanternSvg({ size, delay }) {
+        const h = Math.round(size * 1.42);
+        return React.createElement(
+          "svg",
+          {
+            width: size, height: h, viewBox: "0 0 36 52", className: "lc-sway",
+            style: { transformOrigin: "18px 0px", animationDelay: delay || "0s", filter: "drop-shadow(0 3px 8px rgba(255,140,30,0.42))" },
+            "aria-hidden": "true",
+          },
+          React.createElement("line", { x1: 18, y1: 0, x2: 18, y2: 7, stroke: "#f5b942", strokeWidth: 1.6 }),
+          React.createElement("rect", { x: 12, y: 6.5, width: 12, height: 3.5, rx: 1.2, fill: "#f5b942" }),
+          React.createElement("ellipse", { cx: 18, cy: 21, rx: 13.5, ry: 11.5, fill: "#d92b2b" }),
+          React.createElement("ellipse", { cx: 18, cy: 21, rx: 8.2, ry: 11.2, fill: "none", stroke: "rgba(255,212,96,0.55)", strokeWidth: 1 }),
+          React.createElement("ellipse", { cx: 18, cy: 21, rx: 3.5, ry: 11.2, fill: "none", stroke: "rgba(255,212,96,0.4)", strokeWidth: 0.9 }),
+          React.createElement("ellipse", { cx: 15, cy: 17, rx: 5.5, ry: 4.5, fill: "rgba(255,220,110,0.28)" }),
+          React.createElement("rect", { x: 12, y: 31.8, width: 12, height: 3.5, rx: 1.2, fill: "#f5b942" }),
+          React.createElement("line", { x1: 18, y1: 35.3, x2: 18, y2: 47, stroke: "#f5b942", strokeWidth: 1.5, strokeLinecap: "round" }),
+          React.createElement("line", { x1: 15.2, y1: 38.5, x2: 14, y2: 46, stroke: "#ffd866", strokeWidth: 1, strokeLinecap: "round", opacity: 0.85 }),
+          React.createElement("line", { x1: 20.8, y1: 38.5, x2: 22, y2: 46, stroke: "#ffd866", strokeWidth: 1, strokeLinecap: "round", opacity: 0.85 }),
         );
       }
 
@@ -991,6 +1157,7 @@
         const [open, setOpen] = useState(false);
         const triggerRef = useRef(null);
         const panelRef = useRef(null);
+        const scrollRef = useRef(null);
 
         const bj = useMemo(() => {
           const bd = Lunar.beijingDate(now);
@@ -1025,7 +1192,7 @@
         /* ---- continuous week strip state (day zoom) ----
            targetRow is the destination top row; pos is the eased visual
            position, so repeated wheel steps accumulate smoothly row by row. */
-        const ROW_H = 42;
+        const ROW_H = 40;
         const VISIBLE_ROWS = 6;
         const initTopRow = () => rowForMonth(bj.y, bj.m);
         const [targetRow, setTargetRow] = useState(initTopRow);
@@ -1147,7 +1314,8 @@
           const onWheelNative = (ev) => {
             // In very short windows the panel itself scrolls; keep that and
             // only page when there is nothing to scroll.
-            if (node.scrollHeight > node.clientHeight + 4) return;
+            const scroller = scrollRef.current;
+            if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) return;
             ev.preventDefault();
             if (zoomRef.current === "day") {
               // Row-by-row scrolling: each wheel step moves exactly one week
@@ -1208,15 +1376,6 @@
         /* ---- panel ---- */
         const todayKey = dateKey(bj.y, bj.m, bj.d);
 
-        const headLunarParts = [];
-        if (selInfo.lunar) {
-          headLunarParts.push(
-            Lunar.monthName(selInfo.lunar.month, selInfo.lunar.leap) + Lunar.dayName(selInfo.lunar.day),
-          );
-        }
-        if (selInfo.term) headLunarParts.push(selInfo.term.name);
-        headLunarParts.push(zodiacLine);
-
         const upcoming = [];
         for (const p of ALL_PERIODS) {
           if (p.toKey >= todayKey) {
@@ -1230,6 +1389,7 @@
           different classic; cycling the year means no repeats within it.
           The shuffle button walks the list from today's position. */
         const [quoteOffset, setQuoteOffset] = useState(0);
+        const [shuffleTick, setShuffleTick] = useState(0);
         const dayOfYear = Math.floor(
           (Date.UTC(bj.y, bj.m - 1, bj.d) - Date.UTC(bj.y, 0, 1)) / 86400000,
         ) + 1;
@@ -1249,60 +1409,105 @@
             /* storage unavailable: the choice simply lives for the session */
           }
         }, []);
+        const isThemed = Boolean(skin.bg);
         const accent = skin.accent || "var(--dsw-alias-brand-primary)";
+        const accentFg = skin.accentFg || "var(--dsw-alias-label-primary-inverted, #ffffff)";
+        const accentSoft = skin.accentSoft || "color-mix(in srgb, var(--dsw-alias-brand-primary) 13%, transparent)";
+        const accentGlow = skin.accentGlow || "color-mix(in srgb, var(--dsw-alias-brand-primary) 30%, transparent)";
         const offRed = skin.offRed || "var(--dsw-alias-state-error-primary)";
+        const badgeBg = skin.badgeBg || "var(--dsw-alias-state-error-primary)";
+        const badgeFg = skin.badgeFg || "var(--dsw-alias-label-primary-inverted, #ffffff)";
+        const workBg = skin.workBg || "var(--dsw-alias-state-warn-primary)";
+        const workFg = skin.workFg || "var(--dsw-alias-label-primary-inverted, #ffffff)";
+        const textMain = skin.textMain || "var(--dsw-alias-label-primary)";
         const textSoft = skin.textSoft || "var(--dsw-alias-label-secondary)";
+        const textMuted = skin.textMuted || "color-mix(in srgb, var(--dsw-alias-label-secondary) 72%, transparent)";
+        const divider = skin.divider || "var(--dsw-alias-border-l1)";
+        const surfaceBg = skin.surfaceBg || "color-mix(in srgb, var(--dsw-alias-label-primary) 4%, transparent)";
+        const hoverBg = skin.hoverBg || "color-mix(in srgb, var(--dsw-alias-label-primary) 7%, transparent)";
+        const panelBg = skin.bg || "var(--dsw-alias-bg-overlay)";
+        const panelShadow = skin.shadow || "0 14px 40px rgba(0,0,0,0.22), 0 0 0 1px var(--dsw-alias-border-l1)";
 
-        // Decorative layer: snow for Christmas, lanterns for Spring Festival,
-        // a moon for Mid-Autumn. Everything is pointer-transparent and sits
-        // behind the content.
+        // Decorative layer sits inside the fixed outer panel frame (clipped by
+        // border-radius + overflow:hidden) so it matches exact panel height
+        // and never expands scrollHeight or intercepts pointer/wheel events.
         function renderDeco() {
           if (!skin.deco) return null;
           if (skin.deco === "snow") {
             return React.createElement(
               "div",
-              { style: { position: "sticky", top: 0, height: 0, zIndex: 3, pointerEvents: "none" }, "aria-hidden": "true" },
-              React.createElement(
-                "div",
-                { style: { position: "absolute", left: 0, right: 0, top: 0, height: 600, overflow: "hidden" } },
-                SNOWFLAKES.map((f, i) =>
+              { style: { position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              SNOWFLAKES.map((f, i) =>
                 React.createElement("span", {
                   key: "sn" + i,
                   className: "lc-snow",
                   style: {
-                    position: "absolute", display: "block", top: -8, left: f.left,
+                    position: "absolute", display: "block", top: -10, left: f.left,
                     width: f.size, height: f.size, borderRadius: "50%",
-                    background: "rgba(255,255,255," + f.opacity + ")",
+                    background: i % 3 === 0 ? "rgba(255,255,255,0.92)" : "rgba(235,248,242," + f.opacity + ")",
+                    boxShadow: parseFloat(f.size) >= 5.5 ? "0 0 6px rgba(255,255,255,0.55)" : "none",
+                    filter: i % 4 === 0 ? "blur(0.7px)" : "none",
                     animationDuration: f.duration, animationDelay: f.delay,
                     "--lc-drift": f.drift,
                   },
                 }),
-                ),
+              ),
+              React.createElement(
+                "svg",
+                {
+                  width: 58, height: 34, viewBox: "0 0 58 34",
+                  style: { position: "absolute", top: 6, right: 8, opacity: 0.92 },
+                },
+                React.createElement("path", { d: "M12 18c8-10 20-12 30-4-8 6-18 10-30 4z", fill: "#2f855a" }),
+                React.createElement("path", { d: "M30 14c7-9 18-10 25-2-6 7-15 10-25 2z", fill: "#38a169" }),
+                React.createElement("path", { d: "M38 14c5 6 7 13 2 18-6-2-9-9-2-18z", fill: "#276749" }),
+                React.createElement("circle", { cx: 34, cy: 14, r: 3.2, fill: "#e03e3e" }),
+                React.createElement("circle", { cx: 39.2, cy: 15.8, r: 2.8, fill: "#c92a2a" }),
+                React.createElement("circle", { cx: 35.8, cy: 19, r: 2.7, fill: "#f03e3e" }),
+                React.createElement("circle", { cx: 33, cy: 12.8, r: 0.9, fill: "rgba(255,255,255,0.75)" }),
               ),
             );
           }
           if (skin.deco === "lanterns") {
             return React.createElement(
               "div",
-              { style: { position: "sticky", top: 0, height: 0, zIndex: 3, pointerEvents: "none" }, "aria-hidden": "true" },
-              React.createElement("span", { className: "lc-sway", style: { position: "absolute", top: -4, right: 18, fontSize: 26, transformOrigin: "top center", filter: "drop-shadow(0 2px 6px rgba(255,120,0,0.45))" } }, "🏮"),
-              React.createElement("span", { className: "lc-sway", style: { position: "absolute", top: -2, right: 64, fontSize: 18, transformOrigin: "top center", animationDelay: "-1.2s", opacity: 0.9, filter: "drop-shadow(0 2px 5px rgba(255,120,0,0.4))" } }, "🏮"),
+              { style: { position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              React.createElement("div", { style: { position: "absolute", top: 0, right: 14 } }, React.createElement(LanternSvg, { size: 30, delay: "0s" })),
+              React.createElement("div", { style: { position: "absolute", top: 0, right: 50, opacity: 0.88 } }, React.createElement(LanternSvg, { size: 22, delay: "-1.4s" })),
             );
           }
           if (skin.deco === "moon") {
             return React.createElement(
               "div",
-              { style: { position: "sticky", top: 0, height: 0, zIndex: 3, pointerEvents: "none" }, "aria-hidden": "true" },
-              React.createElement("span", {
-                style: {
-                  position: "absolute", top: 10, right: 22, width: 34, height: 34, borderRadius: "50%",
-                  background: "radial-gradient(circle at 35% 35%, #fff6d8 0%, #ffe9a8 55%, #f5d67c 100%)",
-                  boxShadow: "0 0 22px 6px rgba(255,230,150,0.4)",
-                },
-              }),
-              React.createElement("span", { style: { position: "absolute", top: 16, right: 88, width: 3, height: 3, borderRadius: "50%", background: "rgba(255,255,255,0.9)" } }),
-              React.createElement("span", { style: { position: "absolute", top: 34, right: 120, width: 2, height: 2, borderRadius: "50%", background: "rgba(255,255,255,0.7)" } }),
-              React.createElement("span", { style: { position: "absolute", top: 8, right: 150, width: 2, height: 2, borderRadius: "50%", background: "rgba(255,255,255,0.6)" } }),
+              { style: { position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              React.createElement(
+                "svg",
+                { width: 120, height: 64, viewBox: "0 0 120 64", style: { position: "absolute", top: 4, right: 6 } },
+                React.createElement("circle", { cx: 88, cy: 26, r: 22, fill: "rgba(255,232,148,0.12)" }),
+                React.createElement("circle", { cx: 88, cy: 26, r: 15, fill: "#ffe9a3" }),
+                React.createElement("circle", { cx: 84, cy: 21, r: 3.2, fill: "rgba(220,175,70,0.22)" }),
+                React.createElement("circle", { cx: 94, cy: 29, r: 2.3, fill: "rgba(220,175,70,0.18)" }),
+                React.createElement("path", { d: "M64 42c6-3 14-3 20 0 5-2 12-1 16 2H58c2-1 4-2 6-2z", fill: "rgba(220,234,255,0.26)" }),
+                React.createElement("path", { className: "lc-twinkle", d: "M42 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z", fill: "#fff7cf" }),
+                React.createElement("circle", { className: "lc-twinkle", cx: 22, cy: 22, r: 1.3, fill: "#fff8db", style: { animationDelay: "-1.1s" } }),
+                React.createElement("circle", { className: "lc-twinkle", cx: 56, cy: 28, r: 1.1, fill: "#e6f0ff", style: { animationDelay: "-0.6s" } }),
+                React.createElement("circle", { cx: 14, cy: 9, r: 1, fill: "rgba(255,255,255,0.6)" }),
+              ),
+            );
+          }
+          if (skin.deco === "stars") {
+            return React.createElement(
+              "div",
+              { style: { position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              React.createElement(
+                "svg",
+                { width: 92, height: 54, viewBox: "0 0 92 54", style: { position: "absolute", top: 4, right: 6, opacity: 0.9 } },
+                React.createElement("path", { d: "M12 46 Q46 18 86 20", fill: "none", stroke: "rgba(255,212,59,0.28)", strokeWidth: 1.4 }),
+                React.createElement("path", { className: "lc-twinkle", d: "M66 10l2.2 5 5.4.5-4.1 3.6 1.2 5.3-4.7-2.8-4.7 2.8 1.2-5.3-4.1-3.6 5.4-.5z", fill: "#ffd43b" }),
+                React.createElement("circle", { cx: 46, cy: 21, r: 1.8, fill: "#ffe066" }),
+                React.createElement("circle", { cx: 54, cy: 13, r: 1.4, fill: "#ffe066", opacity: 0.8 }),
+                React.createElement("circle", { cx: 81, cy: 26, r: 1.5, fill: "#ffe066", opacity: 0.75 }),
+              ),
             );
           }
           return null;
@@ -1348,20 +1553,20 @@
               const dow = new Date(Date.UTC(cell.y, cell.m - 1, cell.d)).getUTCDay();
               const isWeekend = dow === 0 || dow === 6;
               const numColor = other
-                ? "var(--dsw-alias-label-tertiary)"
+                ? textMuted
                 : isToday
-                  ? "var(--dsw-alias-label-primary-inverted)"
+                  ? accentFg
                   : info.off || (isWeekend && !info.work)
                     ? offRed
-                    : "var(--dsw-alias-label-primary)";
+                    : textMain;
               const capColor =
                 c.kind === "festival"
                   ? offRed
                   : c.kind === "term"
                     ? accent
                     : c.kind === "month"
-                      ? "var(--dsw-alias-label-secondary)"
-                      : "var(--dsw-alias-label-tertiary)";
+                      ? textSoft
+                      : textMuted;
               const capY = cell.y;
               const capM = cell.m;
               const capD = cell.d;
@@ -1370,7 +1575,9 @@
                 {
                   key: "c" + col, type: "button", className: "lc-cell",
                   style: {
-                    ...S.cell, opacity: other ? 0.5 : 1,
+                    ...S.cell,
+                    opacity: other ? 0.42 : 1,
+                    background: isSel && !isToday ? accentSoft : "transparent",
                     boxShadow: isSel ? "inset 0 0 0 1.5px " + accent : "none",
                   },
                   onClick: () => {
@@ -1388,22 +1595,26 @@
                       color: numColor,
                       fontWeight: isToday ? 700 : 400,
                       background: isToday ? accent : "transparent",
-                      borderRadius: 99, minWidth: 20, textAlign: "center", padding: "0 3px",
+                      boxShadow: isToday ? "0 2px 8px " + accentGlow : "none",
                     },
                   },
                   cell.d,
                 ),
-                React.createElement("span", { style: { ...S.caption, color: capColor } }, c.text),
+                React.createElement(
+                  "span",
+                  { style: { ...S.caption, color: capColor, fontWeight: c.kind === "festival" || c.kind === "term" ? 600 : 400 } },
+                  c.text,
+                ),
                 info.off
                   ? React.createElement(
                       "span",
-                      { style: { ...S.badge, background: offRed, color: "rgba(0,0,0,0.75)" } },
+                      { style: { ...S.badge, background: badgeBg, color: badgeFg } },
                       t("off"),
                     )
                   : info.work
                     ? React.createElement(
                         "span",
-                        { style: { ...S.badge, background: "var(--dsw-alias-state-warn-primary)", color: "var(--dsw-alias-label-primary-inverted)" } },
+                        { style: { ...S.badge, background: workBg, color: workFg } },
                         t("work"),
                       )
                     : null,
@@ -1440,12 +1651,10 @@
                 key: "m" + m, type: "button", className: "lc-cell",
                 style: {
                   ...S.pickCell,
-                  color: isCurrent
-                    ? "var(--dsw-alias-label-primary-inverted)"
-                    : "var(--dsw-alias-label-primary)",
-                  fontWeight: isCurrent ? 700 : 400,
-                  background: isCurrent ? accent : "transparent",
-                  boxShadow: !isCurrent && isSelMonth ? "inset 0 0 0 1.5px " + accent : "none",
+                  color: isCurrent ? accentFg : textMain,
+                  fontWeight: isCurrent ? 700 : 500,
+                  background: isCurrent ? accent : isSelMonth ? accentSoft : surfaceBg,
+                  boxShadow: !isCurrent && isSelMonth ? "inset 0 0 0 1.5px " + accent : isCurrent ? "0 3px 10px " + accentGlow : "none",
                 },
                 onClick: () => {
                   animSeqRef.current += 1;
@@ -1478,13 +1687,11 @@
                 key: "y" + yy, type: "button", className: "lc-cell",
                 style: {
                   ...S.pickCell,
-                  opacity: out ? 0.5 : 1,
-                  color: isCurrent
-                    ? "var(--dsw-alias-label-primary-inverted)"
-                    : "var(--dsw-alias-label-primary)",
-                  fontWeight: isCurrent ? 700 : 400,
-                  background: isCurrent ? accent : "transparent",
-                  boxShadow: !isCurrent && isSelYear ? "inset 0 0 0 1.5px " + accent : "none",
+                  opacity: out ? 0.44 : 1,
+                  color: isCurrent ? accentFg : textMain,
+                  fontWeight: isCurrent ? 700 : 500,
+                  background: isCurrent ? accent : isSelYear ? accentSoft : surfaceBg,
+                  boxShadow: !isCurrent && isSelYear ? "inset 0 0 0 1.5px " + accent : isCurrent ? "0 3px 10px " + accentGlow : "none",
                 },
                 onClick: () => {
                   animSeqRef.current += 1;
@@ -1509,211 +1716,336 @@
         // In day zoom the title follows the month owning most visible rows of
         // the strip; in the pickers it names the zoom level as before.
         const dayTitleMonth = dominantMonth(Math.round(targetRow), VISIBLE_ROWS);
+        const isZhLocale = t("today") === "今天";
+        const selFestCap = selInfo.isEve
+          ? t("eve")
+          : selInfo.lFest
+            ? t("fest." + selInfo.lFest)
+            : selInfo.gFest
+              ? t("fest." + selInfo.gFest)
+              : selInfo.term
+                ? selInfo.term.name
+                : null;
+        const selFestIsHoliday = Boolean(selInfo.isEve || selInfo.lFest || selInfo.gFest);
+        const selDateText = isZhLocale
+          ? sel.y + "年" + sel.m + "月" + sel.d + "日"
+          : sel.y + "/" + pad(sel.m) + "/" + pad(sel.d);
+        const selWeekdayBadge = isZhLocale ? "周" + selWeekdayChar : selWeekdayChar;
+        const activeSkinName = isZhLocale ? skin.labelZh : skin.labelEn;
 
         const panel = open
           ? React.createElement(
               "div",
               {
                 ref: panelRef,
+                className: "lc-panel lc-panel-in",
                 style: {
                   ...S.panel,
-                  // Only the backdrop is swapped — never `position`: the
-                  // panel must stay fixed, and an in-flow fallback here once
-                  // broke the whole layout whenever a seasonal skin applied.
-                  ...(skin.bg ? { background: skin.bg } : {}),
+                  background: panelBg,
+                  boxShadow: panelShadow,
+                  color: textMain,
+                  "--lc-hover": hoverBg,
+                  "--lc-text-main": textMain,
+                  "--lc-text-soft": textSoft,
+                  "--lc-accent": accent,
+                  "--lc-scroll-thumb": isThemed ? "rgba(255,255,255,0.22)" : "color-mix(in srgb, var(--dsw-alias-label-secondary) 32%, transparent)",
                 },
                 role: "dialog", "aria-label": t("ariaPanel"),
               },
               renderDeco(),
               React.createElement(
                 "div",
-                { style: S.head },
+                { ref: scrollRef, className: "lc-scroll", style: S.panelScroll },
                 React.createElement(
                   "div",
-                  { style: S.headDate },
-                  t("fullDate", { year: sel.y, month: sel.m, day: sel.d, weekday: selWeekdayChar }),
-                ),
-                React.createElement("div", { style: { ...S.headLunar, color: textSoft } }, headLunarParts.join(" · ")),
-              ),
-              React.createElement(
-                "div",
-                { style: S.nav },
-                React.createElement(
-                  "button",
                   {
-                    type: "button", style: { ...S.navBtn, ...S.navTitle }, className: "lc-nav-btn",
-                    disabled: zoom === "year",
-                    onClick: () => {
-                      if (zoom === "year") return;
-                      const nextZoom = zoom === "day" ? "month" : "year";
-                      animSeqRef.current += 1;
-                      setLeaving({ y: view.y, m: view.m, zoom, dir: 0 });
-                      setAnimDir(0);
-                      setZoom(nextZoom);
+                    style: {
+                      ...S.head,
+                      borderBottom: "1px solid " + divider,
+                      paddingRight: skin.deco ? 74 : 16,
                     },
                   },
-                  zoom === "day"
-                    ? t("monthTitle", { year: dayTitleMonth.y, month: pad(dayTitleMonth.m) })
-                    : zoom === "month"
-                      ? t("yearTitle", { year: view.y })
-                      : t("decadeTitle", {
-                          y1: Math.floor(view.y / 10) * 10,
-                          y2: Math.floor(view.y / 10) * 10 + 9,
-                        }),
-                ),
-                React.createElement(
-                  "button",
-                  {
-                    type: "button", style: S.navBtn, className: "lc-nav-btn",
-                    onClick: () => {
-                      resetView();
-                      setSel({ y: bj.y, m: bj.m, d: bj.d });
-                    },
-                  },
-                  t("today"),
-                ),
-                React.createElement(
-                  "button",
-                  { type: "button", style: { ...S.navBtn, padding: "4px 6px" }, className: "lc-nav-btn", "aria-label": t("prevMonth"), onClick: () => pageBy(-1) },
-                  React.createElement(Chevron, { dir: zoom === "day" ? "up" : "left" }),
-                ),
-                React.createElement(
-                  "button",
-                  { type: "button", style: { ...S.navBtn, padding: "4px 6px" }, className: "lc-nav-btn", "aria-label": t("nextMonth"), onClick: () => pageBy(1) },
-                  React.createElement(Chevron, { dir: zoom === "day" ? "down" : "right" }),
-                ),
-              ),
-              zoom === "day"
-                ? React.createElement(
+                  React.createElement(
                     "div",
-                    { style: { ...S.grid, paddingBottom: 0 } },
-                    weekdayHeaders.map((w, i) => React.createElement("div", { key: "wk" + i, style: S.wkHead }, w)),
-                  )
-                : null,
-              React.createElement(
-                "div",
-                { style: S.gridViewport },
-                leaving
+                    { style: S.headTopRow },
+                    React.createElement("div", { style: { ...S.headDate, color: textMain } }, selDateText),
+                    React.createElement(
+                      "span",
+                      {
+                        style: {
+                          ...S.headWeekPill,
+                          background: accentSoft,
+                          color: accent,
+                        },
+                      },
+                      selWeekdayBadge,
+                    ),
+                  ),
+                  React.createElement(
+                    "div",
+                    { style: S.headSubRow },
+                    React.createElement(
+                      "span",
+                      { style: { ...S.headLunar, color: textSoft } },
+                      (selInfo.lunar
+                        ? Lunar.monthName(selInfo.lunar.month, selInfo.lunar.leap) + Lunar.dayName(selInfo.lunar.day) + " · "
+                        : "") + zodiacLine,
+                    ),
+                    selFestCap
+                      ? React.createElement(
+                          "span",
+                          {
+                            style: {
+                              ...S.headTermPill,
+                              background: selFestIsHoliday
+                                ? (isThemed ? "rgba(255, 110, 110, 0.22)" : "color-mix(in srgb, var(--dsw-alias-state-error-primary) 13%, transparent)")
+                                : accentSoft,
+                              color: selFestIsHoliday ? offRed : accent,
+                            },
+                          },
+                          selFestCap,
+                        )
+                      : null,
+                  ),
+                ),
+                React.createElement(
+                  "div",
+                  { style: S.nav },
+                  React.createElement(
+                    "button",
+                    {
+                      type: "button",
+                      style: { ...S.navBtn, ...S.navTitle, color: textMain, cursor: zoom === "year" ? "default" : "pointer" },
+                      className: zoom === "year" ? undefined : "lc-nav-btn",
+                      disabled: zoom === "year",
+                      onClick: () => {
+                        if (zoom === "year") return;
+                        const nextZoom = zoom === "day" ? "month" : "year";
+                        animSeqRef.current += 1;
+                        setLeaving({ y: view.y, m: view.m, zoom, dir: 0 });
+                        setAnimDir(0);
+                        setZoom(nextZoom);
+                      },
+                    },
+                    React.createElement(
+                      "span",
+                      null,
+                      zoom === "day"
+                        ? t("monthTitle", { year: dayTitleMonth.y, month: pad(dayTitleMonth.m) })
+                        : zoom === "month"
+                          ? t("yearTitle", { year: view.y })
+                          : t("decadeTitle", {
+                              y1: Math.floor(view.y / 10) * 10,
+                              y2: Math.floor(view.y / 10) * 10 + 9,
+                            }),
+                    ),
+                    zoom !== "year"
+                      ? React.createElement(
+                          "span",
+                          { style: { display: "inline-flex", color: textMuted, marginTop: 1 } },
+                          React.createElement(Chevron, { dir: "down" }),
+                        )
+                      : null,
+                  ),
+                  React.createElement(
+                    "button",
+                    {
+                      type: "button",
+                      style: {
+                        ...S.navBtn, ...S.navTodayBtn,
+                        color: textSoft, border: "1px solid " + divider,
+                      },
+                      className: "lc-nav-btn",
+                      onClick: () => {
+                        resetView();
+                        setSel({ y: bj.y, m: bj.m, d: bj.d });
+                      },
+                    },
+                    t("today"),
+                  ),
+                  React.createElement(
+                    "button",
+                    {
+                      type: "button", style: { ...S.navBtn, ...S.navArrowBtn, color: textSoft },
+                      className: "lc-nav-btn", "aria-label": t("prevMonth"), onClick: () => pageBy(-1),
+                    },
+                    React.createElement(Chevron, { dir: zoom === "day" ? "up" : "left" }),
+                  ),
+                  React.createElement(
+                    "button",
+                    {
+                      type: "button", style: { ...S.navBtn, ...S.navArrowBtn, color: textSoft },
+                      className: "lc-nav-btn", "aria-label": t("nextMonth"), onClick: () => pageBy(1),
+                    },
+                    React.createElement(Chevron, { dir: zoom === "day" ? "down" : "right" }),
+                  ),
+                ),
+                zoom === "day"
                   ? React.createElement(
                       "div",
-                      {
-                        key: "lv" + animSeqRef.current,
-                        style: { ...S.gridLayer, pointerEvents: "none" },
-                        className:
-                          leaving.dir > 0
-                            ? "lc-out-up"
-                            : leaving.dir < 0
-                              ? "lc-out-down"
-                              : "lc-out-fade",
-                      },
-                      renderGrid(leaving.y, leaving.m, leaving.zoom),
+                      { style: { ...S.grid, paddingBottom: 2 } },
+                      weekdayHeaders.map((w, i) =>
+                        React.createElement(
+                          "div",
+                          { key: "wk" + i, style: { ...S.wkHead, color: i >= 5 ? offRed : textMuted, opacity: i >= 5 ? 0.85 : 1 } },
+                          w,
+                        ),
+                      ),
                     )
                   : null,
                 React.createElement(
                   "div",
-                  {
-                    key: "cur" + zoom + "|" + view.y + "|" + view.m + "|" + animSeqRef.current,
-                    style: S.gridLayer,
-                    className:
-                      animDir > 0
-                        ? "lc-in-up"
-                        : animDir < 0
-                          ? "lc-in-down"
-                          : leaving
-                            ? "lc-in-fade"
-                            : undefined,
-                  },
-                  renderGrid(view.y, view.m, zoom),
-                ),
-              ),
-              upcoming.length > 0
-                ? React.createElement(
-                    "div",
-                    { style: S.foot },
-                    React.createElement("div", { style: S.footTitle }, t("nextHoliday")),
-                    upcoming.map((p) =>
-                      React.createElement(
+                  { style: S.gridViewport },
+                  leaving
+                    ? React.createElement(
                         "div",
-                        { key: p.key + p.from, style: S.footRow },
-                        React.createElement("span", { style: S.footName }, t("holiday." + p.key)),
-                        React.createElement("span", { style: S.footRange }, rangeText(p)),
-                        React.createElement("span", { style: { ...S.footCount, color: accent } }, countdownText(p)),
-                      ),
-                    ),
-                  )
-                : null,
-              React.createElement(
-                "div",
-                { style: S.quote },
-                React.createElement(
-                  "div",
-                  { style: S.quoteTop },
-                  React.createElement("div", { style: S.footTitle }, t("quoteLabel")),
+                        {
+                          key: "lv" + animSeqRef.current,
+                          style: { ...S.gridLayer, pointerEvents: "none" },
+                          className:
+                            leaving.dir > 0
+                              ? "lc-out-up"
+                              : leaving.dir < 0
+                                ? "lc-out-down"
+                                : "lc-out-fade",
+                        },
+                        renderGrid(leaving.y, leaving.m, leaving.zoom),
+                      )
+                    : null,
                   React.createElement(
-                    "button",
+                    "div",
                     {
-                      type: "button", style: S.quoteBtn, className: "lc-nav-btn",
-                      "aria-label": t("quoteShuffle"),
-                      onClick: () => setQuoteOffset((v) => v + 1),
+                      key: "cur" + zoom + "|" + view.y + "|" + view.m + "|" + animSeqRef.current,
+                      style: S.gridLayer,
+                      className:
+                        animDir > 0
+                          ? "lc-in-up"
+                          : animDir < 0
+                            ? "lc-in-down"
+                            : leaving
+                              ? "lc-in-fade"
+                              : undefined,
                     },
-                    "↻ " + t("quoteShuffle"),
+                    renderGrid(view.y, view.m, zoom),
                   ),
                 ),
-                React.createElement("div", { key: "q" + quoteIndex, className: "lc-quote-in", style: { ...S.quoteText, color: textSoft } }, quoteText),
-                React.createElement("div", { style: S.quoteSrc }, "—— " + quoteSrc),
-              ),
-              React.createElement(
-                "div",
-                {
-                  key: "skinrow",
-                  style: {
-                    display: "flex", alignItems: "center", gap: 5,
-                    padding: "7px 16px 10px", position: "relative", flexWrap: "wrap",
-                    borderTop: "1px solid var(--dsw-alias-border-l1)",
-                  },
-                },
+                upcoming.length > 0
+                  ? React.createElement(
+                      "div",
+                      { style: { ...S.footCard, background: surfaceBg, border: "1px solid " + divider } },
+                      React.createElement("div", { style: { ...S.footTitle, color: textMuted } }, t("nextHoliday")),
+                      upcoming.map((p) =>
+                        React.createElement(
+                          "div",
+                          { key: p.key + p.from, style: S.footRow },
+                          React.createElement("span", { style: { width: 5, height: 5, borderRadius: "50%", background: offRed, flexShrink: 0 } }),
+                          React.createElement("span", { style: { ...S.footName, color: textMain } }, t("holiday." + p.key)),
+                          React.createElement("span", { style: { ...S.footRange, color: textSoft } }, rangeText(p)),
+                          React.createElement(
+                            "span",
+                            { style: { ...S.footCount, color: accent, background: accentSoft } },
+                            countdownText(p),
+                          ),
+                        ),
+                      ),
+                    )
+                  : null,
                 React.createElement(
-                  "span",
-                  { style: { fontSize: 11, color: skin.textSoft || "var(--dsw-alias-label-tertiary)", marginRight: 2 } },
-                  t("skinLabel"),
-                ),
-                SKIN_ORDER.map((key) => {
-                  const dotColor = key === "auto" ? null : SKINS[key].dot;
-                  const isZh = t("today") === "今天";
-                  const text = key === "auto"
-                    ? t("skin.auto") +
-                      (skinPref === "auto" && skinKey !== "classic"
-                        ? "·" + (isZh ? SKINS[skinKey].labelZh : SKINS[skinKey].labelEn)
-                        : "")
-                    : isZh ? SKINS[key].labelZh : SKINS[key].labelEn;
-                  return React.createElement(
-                    "button",
-                    {
-                      key: "sk" + key, type: "button",
-                      "aria-label": text,
-                      title: key === "auto" ? t("skinAutoHint") : text,
-                      className: "lc-nav-btn",
-                      onClick: () => chooseSkin(key),
-                      style: {
-                        appearance: "none", border: 0, cursor: "pointer", font: "inherit",
-                        fontSize: 10.5, borderRadius: 99, padding: "2px 7px",
-                        display: "flex", alignItems: "center", gap: 4,
-                        background: skinPref === key ? "rgba(128,128,128,0.28)" : "transparent",
-                        boxShadow: skinPref === key ? "inset 0 0 0 1px rgba(128,128,128,0.4)" : "none",
-                        color: skin.textSoft || "var(--dsw-alias-label-secondary)",
+                  "div",
+                  { style: { ...S.quoteCard, background: surfaceBg, border: "1px solid " + divider, borderLeft: "2.5px solid " + accent } },
+                  React.createElement(
+                    "div",
+                    { style: S.quoteTop },
+                    React.createElement("div", { style: { ...S.footTitle, color: textMuted, marginBottom: 0 } }, t("quoteLabel")),
+                    React.createElement(
+                      "button",
+                      {
+                        type: "button",
+                        style: { ...S.quoteBtn, color: textMuted },
+                        className: "lc-nav-btn",
+                        "aria-label": t("quoteShuffle"),
+                        onClick: () => {
+                          setQuoteOffset((v) => v + 1);
+                          setShuffleTick((v) => v + 1);
+                        },
                       },
-                    },
-                    dotColor
-                      ? React.createElement("span", {
-                          style: { width: 8, height: 8, borderRadius: "50%", background: dotColor, flexShrink: 0 },
-                        })
-                      : null,
-                    text,
-                  );
-                }),
+                      React.createElement("span", { key: "sp" + shuffleTick, className: shuffleTick ? "lc-spin" : undefined, style: { display: "inline-flex" } }, React.createElement(RefreshIcon, null)),
+                      t("quoteShuffle"),
+                    ),
+                  ),
+                  React.createElement("div", { key: "q" + quoteIndex, className: "lc-quote-in", style: { ...S.quoteText, color: textMain } }, quoteText),
+                  React.createElement("div", { style: { ...S.quoteSrc, color: textMuted } }, "— " + quoteSrc),
+                ),
+                React.createElement(
+                  "div",
+                  { key: "skinrow", style: { ...S.skinRow, borderTop: "1px solid " + divider } },
+                  React.createElement(
+                    "span",
+                    { style: { fontSize: 10.5, fontWeight: 600, color: textMuted, whiteSpace: "nowrap" } },
+                    t("skinLabel") + " · " + activeSkinName,
+                  ),
+                  React.createElement(
+                    "div",
+                    { style: S.skinRight },
+                    SKIN_ORDER.map((key) => {
+                      const isSelected = skinPref === key;
+                      if (key === "auto") {
+                        return React.createElement(
+                          "button",
+                          {
+                            key: "skauto", type: "button",
+                            "aria-label": t("skin.auto"),
+                            "aria-pressed": isSelected,
+                            title: t("skinAutoHint"),
+                            className: "lc-nav-btn",
+                            onClick: () => chooseSkin("auto"),
+                            style: {
+                              appearance: "none", cursor: "pointer", font: "inherit",
+                              fontSize: 10, fontWeight: 600, borderRadius: 999, padding: "2px 7px",
+                              border: "1px solid " + (isSelected ? accent : divider),
+                              background: isSelected ? accentSoft : "transparent",
+                              color: isSelected ? accent : textSoft,
+                            },
+                          },
+                          t("skin.auto"),
+                        );
+                      }
+                      const sk = SKINS[key];
+                      const label = isZhLocale ? sk.labelZh : sk.labelEn;
+                      return React.createElement(
+                        "button",
+                        {
+                          key: "sk" + key, type: "button",
+                          "aria-label": label,
+                          "aria-pressed": isSelected,
+                          title: label,
+                          className: "lc-swatch",
+                          onClick: () => chooseSkin(key),
+                          style: {
+                            width: 16, height: 16, borderRadius: "50%", padding: 0, cursor: "pointer",
+                            border: isSelected ? "2px solid " + textMain : "1.5px solid rgba(255,255,255,0.28)",
+                            background: sk.dot,
+                            boxShadow: isSelected
+                              ? "0 0 0 2px " + sk.dot + "66, 0 2px 6px rgba(0,0,0,0.28)"
+                              : "inset 0 1px 1px rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.2)",
+                          },
+                        },
+                      );
+                    }),
+                  ),
+                ),
               ),
             )
           : null;
+
+        const triggerStyle = {
+          ...S.trigger,
+          color: textMain,
+          background: skin.triggerBg || "var(--dsw-alias-button-floating-fill, var(--dsw-alias-bg-overlay))",
+          boxShadow: isThemed
+            ? "0 6px 20px rgba(0,0,0,0.34), 0 0 0 1px " + skin.panelBorder + ", inset 0 1px 0 rgba(255,255,255,0.14)"
+            : "0 4px 18px rgba(0,0,0,0.14), 0 0 0 1px var(--dsw-alias-border-l1), inset 0 1px 0 rgba(255,255,255,0.08)",
+        };
 
         return ReactDOM.createPortal(
           React.createElement(
@@ -1722,16 +2054,28 @@
             React.createElement(
               "style",
               null,
-              ".lc-trigger:hover{box-shadow:0 4px 16px rgba(0,0,0,0.22),0 0 0 1px var(--dsw-alias-border-l2)}" +
-                ".lc-nav-btn:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}" +
-                ".lc-cell{appearance:none;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;border-radius:10px}" +
-                ".lc-cell:hover{background:var(--dsw-alias-interactive-bg-hover)}" +
+              ".lc-trigger:hover{transform:translateY(-1.5px);filter:brightness(1.04)}" +
+                ".lc-trigger:active{transform:scale(0.97)}" +
+                ".lc-panel-in{animation:lcPanelIn 0.22s cubic-bezier(0.22,1,0.36,1)}" +
+                ".lc-nav-btn:hover{background:var(--lc-hover,color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent))!important;color:var(--lc-text-main,var(--dsw-alias-label-primary))!important}" +
+                ".lc-nav-btn:active{transform:scale(0.95)}" +
+                ".lc-cell{appearance:none;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer;border-radius:9px}" +
+                ".lc-cell:hover{background:var(--lc-hover,color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent))!important}" +
+                ".lc-swatch{appearance:none;transition:transform 0.14s cubic-bezier(0.22,1,0.36,1),box-shadow 0.14s ease}" +
+                ".lc-swatch:hover{transform:scale(1.18)}" +
+                ".lc-swatch:active{transform:scale(0.94)}" +
+                ".lc-scroll::-webkit-scrollbar{width:5px}" +
+                ".lc-scroll::-webkit-scrollbar-track{background:transparent}" +
+                ".lc-scroll::-webkit-scrollbar-thumb{background:var(--lc-scroll-thumb,rgba(128,128,128,0.28));border-radius:999px}" +
+                "@keyframes lcPanelIn{from{opacity:0;transform:translateY(10px) scale(0.965)}to{opacity:1;transform:none}}" +
                 "@keyframes lcOutUp{from{transform:none;opacity:1}to{transform:translateY(-40px);opacity:0}}" +
                 "@keyframes lcInUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}" +
                 "@keyframes lcOutDown{from{transform:none;opacity:1}to{transform:translateY(40px);opacity:0}}" +
                 "@keyframes lcInDown{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}" +
                 "@keyframes lcFadeOut{from{opacity:1}to{opacity:0}}" +
                 "@keyframes lcFadeIn{from{opacity:0}to{opacity:1}}" +
+                "@keyframes lcSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}" +
+                "@keyframes lcTwinkle{0%,100%{opacity:0.45;transform:scale(0.9)}50%{opacity:1;transform:scale(1.12)}}" +
                 ".lc-out-up{animation:lcOutUp 0.19s cubic-bezier(0.33,0,0.67,1) forwards}" +
                 ".lc-in-up{animation:lcInUp 0.19s cubic-bezier(0.33,0,0.67,1)}" +
                 ".lc-out-down{animation:lcOutDown 0.19s cubic-bezier(0.33,0,0.67,1) forwards}" +
@@ -1739,20 +2083,32 @@
                 ".lc-out-fade{animation:lcFadeOut 0.15s ease-out forwards}" +
                 ".lc-in-fade{animation:lcFadeIn 0.15s ease-out}" +
                 ".lc-quote-in{animation:lcFadeIn 0.25s ease-out}" +
-                "@keyframes lcSnow{0%{transform:translateY(-10px) translateX(0)}100%{transform:translateY(560px) translateX(var(--lc-drift,20px))}}" +
+                ".lc-spin{animation:lcSpin 0.36s cubic-bezier(0.22,1,0.36,1)}" +
+                ".lc-twinkle{animation:lcTwinkle 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}" +
+                "@keyframes lcSnow{0%{transform:translateY(-12px) translateX(0)}100%{transform:translateY(620px) translateX(var(--lc-drift,20px))}}" +
                 ".lc-snow{animation:lcSnow linear infinite}" +
                 "@keyframes lcSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}" +
-                ".lc-sway{animation:lcSway 3.4s ease-in-out infinite}",
+                ".lc-sway{animation:lcSway 3.4s ease-in-out infinite}" +
+                "@media (prefers-reduced-motion:reduce){.lc-snow,.lc-sway,.lc-twinkle,.lc-panel-in,.lc-spin{animation:none!important}}",
             ),
             React.createElement(
               "button",
               {
-                ref: triggerRef, type: "button", style: S.trigger, className: "lc-trigger",
+                ref: triggerRef, type: "button", style: triggerStyle, className: "lc-trigger",
                 "aria-label": t("ariaTrigger"), "aria-expanded": open, onClick: toggle,
                 "aria-haspopup": "dialog",
               },
-              React.createElement("span", { style: S.triggerTime }, pad(bj.hour) + ":" + pad(bj.minute)),
-              React.createElement("span", { style: S.triggerDate }, triggerSub),
+              React.createElement(
+                "span",
+                { style: { ...S.triggerIcon, background: accentSoft } },
+                React.createElement(TriggerBadgeIcon, { skinKey, accent }),
+              ),
+              React.createElement(
+                "span",
+                { style: S.triggerCol },
+                React.createElement("span", { style: { ...S.triggerTime, color: textMain } }, pad(bj.hour) + ":" + pad(bj.minute)),
+                React.createElement("span", { style: { ...S.triggerDate, color: textSoft } }, triggerSub),
+              ),
             ),
             panel,
           ),
