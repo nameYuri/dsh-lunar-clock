@@ -343,6 +343,9 @@
         nextHoliday: "近期假期",
         quoteLabel: "每日一句",
         quoteShuffle: "换一句",
+        skinLabel: "皮肤",
+        "skin.auto": "自动",
+        skinAutoHint: "跟随节日",
         holidayRange: "{m1}月{d1}日–{m2}月{d2}日 共{days}天",
         holidayOneDay: "{m1}月{d1}日 共1天",
         "holiday.newyear": "元旦",
@@ -400,6 +403,9 @@
         nextHoliday: "Upcoming holidays",
         quoteLabel: "Quote of the day",
         quoteShuffle: "Another one",
+        skinLabel: "Skin",
+        "skin.auto": "Auto",
+        skinAutoHint: "follows the season",
         holidayRange: "{m1}/{d1}–{m2}/{d2}, {days} days",
         holidayOneDay: "{m1}/{d1}, 1 day",
         "holiday.newyear": "New Year's Day",
@@ -675,6 +681,100 @@
         for (const w of data.workdays) WORK_DAYS.add(parseKey(w));
       }
       ALL_PERIODS.sort((a, b) => a.fromKey - b.fromKey);
+
+      /* ---------------- seasonal skins ----------------
+         "auto" follows the calendar: deep winter snow near Christmas, red
+         and gold lanterns around Spring Festival, a moonlit night near
+         Mid-Autumn, festive red for the National Day week, classic blue
+         otherwise. accent drives highlights, offRed the holiday/weekend
+         numerals, bg the panel backdrop. */
+      const SKINS = {
+        classic: {
+          labelZh: "经典", labelEn: "Classic", dot: "#4c6ef5",
+          accent: null, offRed: null, bg: null, textSoft: null, deco: null,
+        },
+        christmas: {
+          labelZh: "圣诞", labelEn: "Christmas", dot: "#2f9e44",
+          accent: "#2f9e44", offRed: "#e03131",
+          bg: "linear-gradient(180deg, #122b21 0%, #1a3a2e 100%)",
+          textSoft: "#b8d4c6", deco: "snow",
+        },
+        spring: {
+          labelZh: "春节", labelEn: "Spring Festival", dot: "#c92a2a",
+          accent: "#f08c00", offRed: "#ffe066",
+          bg: "linear-gradient(180deg, #5c0f0f 0%, #7a1e1e 100%)",
+          textSoft: "#f0c9a8", deco: "lanterns",
+        },
+        midautumn: {
+          labelZh: "中秋", labelEn: "Mid-Autumn", dot: "#1971c2",
+          accent: "#ffd43b", offRed: "#ff8787",
+          bg: "linear-gradient(180deg, #0b1e3a 0%, #14315c 100%)",
+          textSoft: "#a8c4e8", deco: "moon",
+        },
+        national: {
+          labelZh: "国庆", labelEn: "National Day", dot: "#e03131",
+          accent: "#ffd43b", offRed: "#ffe066",
+          bg: "linear-gradient(180deg, #7a1e1e 0%, #962424 100%)",
+          textSoft: "#f0c9a8", deco: null,
+        },
+      };
+      const SKIN_ORDER = ["auto", "classic", "christmas", "spring", "midautumn", "national"];
+      // Inclusive [from,to] as "MM-DD" strings; spring festival and mid-autumn
+      // windows are computed from the lunar engine instead.
+      const SKIN_GREGORIAN_WINDOWS = [
+        { skin: "christmas", from: "12-18", to: "12-31" },
+        { skin: "national", from: "09-28", to: "10-08" },
+      ];
+      function withinMd(md, from, to) {
+        return from <= to ? md >= from && md <= to : md >= from || md <= to;
+      }
+      function autoSkinFor(y, m, d) {
+        const md = (m < 10 ? "0" : "") + m + "-" + (d < 10 ? "0" : "") + d;
+        // Spring Festival: from Little New Year (lunar 12/23) through the
+        // Lantern Festival (lunar 1/15).
+        const li = Lunar.lunarFor(y, m, d);
+        if (li && !li.leap) {
+          const lm = li.month;
+          const ld = li.day;
+          if ((lm === 12 && ld >= 23) || (lm === 1 && ld <= 15)) return "spring";
+          if (lm === 8 && ld >= 10 && ld <= 20) return "midautumn";
+        }
+        for (const w of SKIN_GREGORIAN_WINDOWS) {
+          if (withinMd(md, w.from, w.to)) return w.skin;
+        }
+        return "classic";
+      }
+      const SKIN_STORAGE_KEY = "dsh-lunar-clock:skin";
+      function readSkinPref() {
+        try {
+          return localStorage.getItem(SKIN_STORAGE_KEY) || "auto";
+        } catch (e) {
+          return "auto";
+        }
+      }
+      // Deterministic pseudo-random flakes so a re-render never reshuffles
+      // the snowfall.
+      function snowflakes(count) {
+        const flakes = [];
+        for (let i = 0; i < count; i++) {
+          const seed = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+          const r1 = seed - Math.floor(seed);
+          const seed2 = Math.sin(i * 269.5 + 183.3) * 28001.8384;
+          const r2 = seed2 - Math.floor(seed2);
+          const seed3 = Math.sin(i * 419.2 + 71.7) * 31415.9265;
+          const r3 = seed3 - Math.floor(seed3);
+          flakes.push({
+            left: (r1 * 100).toFixed(2) + "%",
+            size: (3 + r2 * 5).toFixed(1) + "px",
+            duration: (5 + r3 * 5).toFixed(2) + "s",
+            delay: (-r1 * 10).toFixed(2) + "s",
+            drift: ((r2 - 0.5) * 40).toFixed(1) + "px",
+            opacity: (0.5 + r3 * 0.5).toFixed(2),
+          });
+        }
+        return flakes;
+      }
+      const SNOWFLAKES = snowflakes(26);
 
       /* ---------------- ganzhi / zodiac ---------------- */
       const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
@@ -1126,15 +1226,83 @@
         }
 
         /* ---- quote of the day ----
-           Indexed by the day-of-year so every day of the year shows a
-           different classic; cycling the year means no repeats within it.
-           The shuffle button walks the list from today's position. */
+          Indexed by the day-of-year so every day of the year shows a
+          different classic; cycling the year means no repeats within it.
+          The shuffle button walks the list from today's position. */
         const [quoteOffset, setQuoteOffset] = useState(0);
         const dayOfYear = Math.floor(
           (Date.UTC(bj.y, bj.m - 1, bj.d) - Date.UTC(bj.y, 0, 1)) / 86400000,
         ) + 1;
         const quoteIndex = (bj.y * 1000 + dayOfYear - 1 + quoteOffset) % QUOTES.length;
         const [quoteText, quoteSrc] = QUOTES[quoteIndex < 0 ? quoteIndex + QUOTES.length : quoteIndex];
+
+        /* ---- seasonal skin ---- */
+        const [skinPref, setSkinPref] = useState(readSkinPref);
+        const autoSkin = autoSkinFor(bj.y, bj.m, bj.d);
+        const skinKey = skinPref === "auto" ? autoSkin : skinPref;
+        const skin = SKINS[skinKey] || SKINS.classic;
+        const chooseSkin = useCallback((key) => {
+          setSkinPref(key);
+          try {
+            localStorage.setItem(SKIN_STORAGE_KEY, key);
+          } catch (e) {
+            /* storage unavailable: the choice simply lives for the session */
+          }
+        }, []);
+        const accent = skin.accent || "var(--dsw-alias-brand-primary)";
+        const offRed = skin.offRed || "var(--dsw-alias-state-error-primary)";
+        const textSoft = skin.textSoft || "var(--dsw-alias-label-secondary)";
+
+        // Decorative layer: snow for Christmas, lanterns for Spring Festival,
+        // a moon for Mid-Autumn. Everything is pointer-transparent and sits
+        // behind the content.
+        function renderDeco() {
+          if (!skin.deco) return null;
+          if (skin.deco === "snow") {
+            return React.createElement(
+              "div",
+              { style: { position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              SNOWFLAKES.map((f, i) =>
+                React.createElement("span", {
+                  key: "sn" + i,
+                  className: "lc-snow",
+                  style: {
+                    position: "absolute", top: -8, left: f.left,
+                    width: f.size, height: f.size, borderRadius: "50%",
+                    background: "rgba(255,255,255," + f.opacity + ")",
+                    animationDuration: f.duration, animationDelay: f.delay,
+                    "--lc-drift": f.drift,
+                  },
+                }),
+              ),
+            );
+          }
+          if (skin.deco === "lanterns") {
+            return React.createElement(
+              "div",
+              { style: { position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              React.createElement("span", { className: "lc-sway", style: { position: "absolute", top: -4, right: 18, fontSize: 26, transformOrigin: "top center", filter: "drop-shadow(0 2px 6px rgba(255,120,0,0.45))" } }, "🏮"),
+              React.createElement("span", { className: "lc-sway", style: { position: "absolute", top: -2, right: 64, fontSize: 18, transformOrigin: "top center", animationDelay: "-1.2s", opacity: 0.9, filter: "drop-shadow(0 2px 5px rgba(255,120,0,0.4))" } }, "🏮"),
+            );
+          }
+          if (skin.deco === "moon") {
+            return React.createElement(
+              "div",
+              { style: { position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              React.createElement("span", {
+                style: {
+                  position: "absolute", top: 10, right: 22, width: 34, height: 34, borderRadius: "50%",
+                  background: "radial-gradient(circle at 35% 35%, #fff6d8 0%, #ffe9a8 55%, #f5d67c 100%)",
+                  boxShadow: "0 0 22px 6px rgba(255,230,150,0.4)",
+                },
+              }),
+              React.createElement("span", { style: { position: "absolute", top: 16, right: 88, width: 3, height: 3, borderRadius: "50%", background: "rgba(255,255,255,0.9)" } }),
+              React.createElement("span", { style: { position: "absolute", top: 34, right: 120, width: 2, height: 2, borderRadius: "50%", background: "rgba(255,255,255,0.7)" } }),
+              React.createElement("span", { style: { position: "absolute", top: 8, right: 150, width: 2, height: 2, borderRadius: "50%", background: "rgba(255,255,255,0.6)" } }),
+            );
+          }
+          return null;
+        }
 
         function rangeText(p) {
           const [y1, m1, d1] = p.from.split("-").map(Number);
@@ -1180,13 +1348,13 @@
                 : isToday
                   ? "var(--dsw-alias-label-primary-inverted)"
                   : info.off || (isWeekend && !info.work)
-                    ? "var(--dsw-alias-state-error-primary)"
+                    ? offRed
                     : "var(--dsw-alias-label-primary)";
               const capColor =
                 c.kind === "festival"
-                  ? "var(--dsw-alias-state-error-primary)"
+                  ? offRed
                   : c.kind === "term"
-                    ? "var(--dsw-alias-brand-primary)"
+                    ? accent
                     : c.kind === "month"
                       ? "var(--dsw-alias-label-secondary)"
                       : "var(--dsw-alias-label-tertiary)";
@@ -1199,7 +1367,7 @@
                   key: "c" + col, type: "button", className: "lc-cell",
                   style: {
                     ...S.cell, opacity: other ? 0.5 : 1,
-                    boxShadow: isSel ? "inset 0 0 0 1.5px var(--dsw-alias-brand-primary)" : "none",
+                    boxShadow: isSel ? "inset 0 0 0 1.5px " + accent : "none",
                   },
                   onClick: () => {
                     // Ignore taps that land right after a scroll gesture —
@@ -1215,7 +1383,7 @@
                       ...S.dayNum,
                       color: numColor,
                       fontWeight: isToday ? 700 : 400,
-                      background: isToday ? "var(--dsw-alias-brand-primary)" : "transparent",
+                      background: isToday ? accent : "transparent",
                       borderRadius: 99, minWidth: 20, textAlign: "center", padding: "0 3px",
                     },
                   },
@@ -1225,7 +1393,7 @@
                 info.off
                   ? React.createElement(
                       "span",
-                      { style: { ...S.badge, background: "var(--dsw-alias-state-error-primary)", color: "var(--dsw-alias-label-primary-inverted)" } },
+                      { style: { ...S.badge, background: offRed, color: "rgba(0,0,0,0.75)" } },
                       t("off"),
                     )
                   : info.work
@@ -1272,8 +1440,8 @@
                     ? "var(--dsw-alias-label-primary-inverted)"
                     : "var(--dsw-alias-label-primary)",
                   fontWeight: isCurrent ? 700 : 400,
-                  background: isCurrent ? "var(--dsw-alias-brand-primary)" : "transparent",
-                  boxShadow: !isCurrent && isSelMonth ? "inset 0 0 0 1.5px var(--dsw-alias-brand-primary)" : "none",
+                  background: isCurrent ? accent : "transparent",
+                  boxShadow: !isCurrent && isSelMonth ? "inset 0 0 0 1.5px " + accent : "none",
                 },
                 onClick: () => {
                   animSeqRef.current += 1;
@@ -1311,8 +1479,8 @@
                     ? "var(--dsw-alias-label-primary-inverted)"
                     : "var(--dsw-alias-label-primary)",
                   fontWeight: isCurrent ? 700 : 400,
-                  background: isCurrent ? "var(--dsw-alias-brand-primary)" : "transparent",
-                  boxShadow: !isCurrent && isSelYear ? "inset 0 0 0 1.5px var(--dsw-alias-brand-primary)" : "none",
+                  background: isCurrent ? accent : "transparent",
+                  boxShadow: !isCurrent && isSelYear ? "inset 0 0 0 1.5px " + accent : "none",
                 },
                 onClick: () => {
                   animSeqRef.current += 1;
@@ -1341,7 +1509,15 @@
         const panel = open
           ? React.createElement(
               "div",
-              { ref: panelRef, style: S.panel, role: "dialog", "aria-label": t("ariaPanel") },
+              {
+                ref: panelRef,
+                style: {
+                  ...S.panel,
+                  ...(skin.bg ? { background: skin.bg, position: "relative" } : {}),
+                },
+                role: "dialog", "aria-label": t("ariaPanel"),
+              },
+              renderDeco(),
               React.createElement(
                 "div",
                 { style: S.head },
@@ -1350,7 +1526,7 @@
                   { style: S.headDate },
                   t("fullDate", { year: sel.y, month: sel.m, day: sel.d, weekday: selWeekdayChar }),
                 ),
-                React.createElement("div", { style: S.headLunar }, headLunarParts.join(" · ")),
+                React.createElement("div", { style: { ...S.headLunar, color: textSoft } }, headLunarParts.join(" · ")),
               ),
               React.createElement(
                 "div",
@@ -1454,7 +1630,7 @@
                         { key: p.key + p.from, style: S.footRow },
                         React.createElement("span", { style: S.footName }, t("holiday." + p.key)),
                         React.createElement("span", { style: S.footRange }, rangeText(p)),
-                        React.createElement("span", { style: S.footCount }, countdownText(p)),
+                        React.createElement("span", { style: { ...S.footCount, color: accent } }, countdownText(p)),
                       ),
                     ),
                   )
@@ -1476,8 +1652,58 @@
                     "↻ " + t("quoteShuffle"),
                   ),
                 ),
-                React.createElement("div", { key: "q" + quoteIndex, className: "lc-quote-in", style: S.quoteText }, quoteText),
+                React.createElement("div", { key: "q" + quoteIndex, className: "lc-quote-in", style: { ...S.quoteText, color: textSoft } }, quoteText),
                 React.createElement("div", { style: S.quoteSrc }, "—— " + quoteSrc),
+              ),
+              React.createElement(
+                "div",
+                {
+                  key: "skinrow",
+                  style: {
+                    display: "flex", alignItems: "center", gap: 5,
+                    padding: "7px 16px 10px", position: "relative", flexWrap: "wrap",
+                    borderTop: "1px solid var(--dsw-alias-border-l1)",
+                  },
+                },
+                React.createElement(
+                  "span",
+                  { style: { fontSize: 11, color: skin.textSoft || "var(--dsw-alias-label-tertiary)", marginRight: 2 } },
+                  t("skinLabel"),
+                ),
+                SKIN_ORDER.map((key) => {
+                  const dotColor = key === "auto" ? null : SKINS[key].dot;
+                  const isZh = t("today") === "今天";
+                  const text = key === "auto"
+                    ? t("skin.auto") +
+                      (skinPref === "auto" && skinKey !== "classic"
+                        ? "·" + (isZh ? SKINS[skinKey].labelZh : SKINS[skinKey].labelEn)
+                        : "")
+                    : isZh ? SKINS[key].labelZh : SKINS[key].labelEn;
+                  return React.createElement(
+                    "button",
+                    {
+                      key: "sk" + key, type: "button",
+                      "aria-label": text,
+                      title: key === "auto" ? t("skinAutoHint") : text,
+                      className: "lc-nav-btn",
+                      onClick: () => chooseSkin(key),
+                      style: {
+                        appearance: "none", border: 0, cursor: "pointer", font: "inherit",
+                        fontSize: 10.5, borderRadius: 99, padding: "2px 7px",
+                        display: "flex", alignItems: "center", gap: 4,
+                        background: skinPref === key ? "rgba(128,128,128,0.28)" : "transparent",
+                        boxShadow: skinPref === key ? "inset 0 0 0 1px rgba(128,128,128,0.4)" : "none",
+                        color: skin.textSoft || "var(--dsw-alias-label-secondary)",
+                      },
+                    },
+                    dotColor
+                      ? React.createElement("span", {
+                          style: { width: 8, height: 8, borderRadius: "50%", background: dotColor, flexShrink: 0 },
+                        })
+                      : null,
+                    text,
+                  );
+                }),
               ),
             )
           : null;
@@ -1505,7 +1731,11 @@
                 ".lc-in-down{animation:lcInDown 0.19s cubic-bezier(0.33,0,0.67,1)}" +
                 ".lc-out-fade{animation:lcFadeOut 0.15s ease-out forwards}" +
                 ".lc-in-fade{animation:lcFadeIn 0.15s ease-out}" +
-                ".lc-quote-in{animation:lcFadeIn 0.25s ease-out}",
+                ".lc-quote-in{animation:lcFadeIn 0.25s ease-out}" +
+                "@keyframes lcSnow{0%{transform:translateY(-10px) translateX(0)}100%{transform:translateY(560px) translateX(var(--lc-drift,20px))}}" +
+                ".lc-snow{animation:lcSnow linear infinite}" +
+                "@keyframes lcSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}" +
+                ".lc-sway{animation:lcSway 3.4s ease-in-out infinite}",
             ),
             React.createElement(
               "button",
