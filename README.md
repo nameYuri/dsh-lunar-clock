@@ -31,7 +31,7 @@ git+https://github.com/nameYuri/dsh-lunar-clock.git
 
 或在会话中让 Agent 执行 `plugin_manager install_bundle` 并传入上面的地址。
 
-要求 DSH 版本 ≥ 0.3.0-rc.4（`engines.dsh` 已声明）。
+要求 DSH 版本 0.3.0-rc.4 ~ 0.4.x（`engines.dsh` 声明为 `>=0.3.0-rc.4 <0.5.0`；已在 0.3.0-rc.4 与 0.4.0-rc.1 上实测激活）。
 
 ### 使用
 
@@ -91,7 +91,7 @@ git+https://github.com/nameYuri/dsh-lunar-clock.git
 
 or ask the agent in a session to run `plugin_manager install_bundle` with that URL.
 
-Requires DSH ≥ 0.3.0-rc.4 (declared in `engines.dsh`).
+Requires DSH 0.3.0-rc.4 through 0.4.x (`engines.dsh` declares `>=0.3.0-rc.4 <0.5.0`; activation verified on both 0.3.0-rc.4 and 0.4.0-rc.1).
 
 ### Usage
 
