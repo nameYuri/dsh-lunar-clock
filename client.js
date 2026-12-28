@@ -346,6 +346,8 @@
         skinLabel: "皮肤",
         "skin.auto": "自动",
         skinAutoHint: "跟随节日",
+        xmasPaletteLabel: "圣诞配色",
+        xmasSweepHint: "滑扫积雪",
         holidayRange: "{m1}月{d1}日–{m2}月{d2}日 共{days}天",
         holidayOneDay: "{m1}月{d1}日 共1天",
         "holiday.newyear": "元旦",
@@ -406,6 +408,8 @@
         skinLabel: "Skin",
         "skin.auto": "Auto",
         skinAutoHint: "follows the season",
+        xmasPaletteLabel: "Palette",
+        xmasSweepHint: "Swipe snow",
         holidayRange: "{m1}/{d1}–{m2}/{d2}, {days} days",
         holidayOneDay: "{m1}/{d1}, 1 day",
         "holiday.newyear": "New Year's Day",
@@ -699,17 +703,17 @@
           textMain: null, textSoft: null, textMuted: null, deco: null,
         },
         christmas: {
-          labelZh: "圣诞", labelEn: "Christmas", dot: "#2f9e44",
-          accent: "#52cf72", accentFg: "#0a2217",
-          accentSoft: "rgba(82, 207, 114, 0.20)", accentGlow: "rgba(82, 207, 114, 0.34)",
+          labelZh: "圣诞", labelEn: "Christmas", dot: "#4dabf7",
+          accent: "#74c0fc", accentFg: "#0c1d38",
+          accentSoft: "rgba(116, 192, 252, 0.20)", accentGlow: "rgba(116, 192, 252, 0.36)",
           offRed: "#ff8787", badgeBg: "#d63939", badgeFg: "#ffffff",
-          workBg: "#f59f00", workFg: "#1a1200",
-          bg: "radial-gradient(120% 75% at 88% 0%, rgba(255, 224, 130, 0.14) 0%, transparent 54%), linear-gradient(170deg, #0f2920 0%, #15382b 55%, #0c2119 100%)",
-          triggerBg: "linear-gradient(135deg, #123125 0%, #1a4435 100%)",
-          surfaceBg: "rgba(255, 255, 255, 0.06)", hoverBg: "rgba(255, 255, 255, 0.11)",
-          divider: "rgba(200, 235, 215, 0.11)", panelBorder: "rgba(150, 218, 178, 0.24)",
-          shadow: "0 18px 46px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(150, 218, 178, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
-          textMain: "#f2f8f4", textSoft: "#bdd8c9", textMuted: "rgba(189, 216, 201, 0.64)",
+          workBg: "#ffd43b", workFg: "#1a1200",
+          bg: "radial-gradient(120% 72% at 88% 0%, rgba(255, 226, 148, 0.16) 0%, transparent 52%), linear-gradient(170deg, #0d1d38 0%, #13294b 56%, #091529 100%)",
+          triggerBg: "linear-gradient(135deg, #102444 0%, #183460 100%)",
+          surfaceBg: "rgba(255, 255, 255, 0.065)", hoverBg: "rgba(186, 216, 255, 0.12)",
+          divider: "rgba(186, 216, 255, 0.13)", panelBorder: "rgba(160, 206, 255, 0.26)",
+          shadow: "0 18px 46px rgba(0, 6, 20, 0.52), 0 0 0 1px rgba(160, 206, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16)",
+          textMain: "#f0f6ff", textSoft: "#b8d0f2", textMuted: "rgba(184, 208, 242, 0.65)",
           deco: "snow",
         },
         spring: {
@@ -812,6 +816,85 @@
         return flakes;
       }
       const SNOWFLAKES = snowflakes(26);
+
+      // Alternate color palettes for the Christmas skin: snowy midnight blue
+      // (default), velvety ruby & gold, airy light frost, and classic pine.
+      const XMAS_PALETTES = {
+        night: {
+          labelZh: "冰夜", labelEn: "Night", dot: "#4dabf7", isLight: false,
+          accent: "#74c0fc", accentFg: "#0c1d38",
+          accentSoft: "rgba(116, 192, 252, 0.20)", accentGlow: "rgba(116, 192, 252, 0.36)",
+          offRed: "#ff8787", badgeBg: "#d63939", badgeFg: "#ffffff",
+          workBg: "#ffd43b", workFg: "#1a1200",
+          bg: "radial-gradient(120% 72% at 88% 0%, rgba(255, 226, 148, 0.16) 0%, transparent 52%), linear-gradient(170deg, #0d1d38 0%, #13294b 56%, #091529 100%)",
+          triggerBg: "linear-gradient(135deg, #102444 0%, #183460 100%)",
+          surfaceBg: "rgba(255, 255, 255, 0.065)", hoverBg: "rgba(186, 216, 255, 0.12)",
+          divider: "rgba(186, 216, 255, 0.13)", panelBorder: "rgba(160, 206, 255, 0.26)",
+          shadow: "0 18px 46px rgba(0, 6, 20, 0.52), 0 0 0 1px rgba(160, 206, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16)",
+          textMain: "#f0f6ff", textSoft: "#b8d0f2", textMuted: "rgba(184, 208, 242, 0.65)",
+          snowBody: "rgba(242, 248, 255, 0.94)", snowShadow: "rgba(155, 195, 240, 0.42)",
+          snowCrest: "rgba(255, 255, 255, 0.98)", flakeRgb: "238,246,255", treeRim: "rgba(235,246,255,0.88)",
+          iconStroke: "#e8f3ff",
+        },
+        ruby: {
+          labelZh: "绯红", labelEn: "Ruby", dot: "#c92a2a", isLight: false,
+          accent: "#f5c451", accentFg: "#3a0a11",
+          accentSoft: "rgba(245, 196, 81, 0.20)", accentGlow: "rgba(245, 196, 81, 0.34)",
+          offRed: "#ffe08a", badgeBg: "#f5c451", badgeFg: "#3a0a11",
+          workBg: "#ffe8cc", workFg: "#3a0a11",
+          bg: "radial-gradient(120% 72% at 88% 0%, rgba(255, 214, 128, 0.20) 0%, transparent 54%), linear-gradient(170deg, #52101a 0%, #6e1824 55%, #410b13 100%)",
+          triggerBg: "linear-gradient(135deg, #5d131e 0%, #7f1e2c 100%)",
+          surfaceBg: "rgba(0, 0, 0, 0.16)", hoverBg: "rgba(255, 224, 180, 0.12)",
+          divider: "rgba(255, 224, 180, 0.16)", panelBorder: "rgba(245, 196, 81, 0.28)",
+          shadow: "0 18px 46px rgba(24, 2, 6, 0.54), 0 0 0 1px rgba(245, 196, 81, 0.28), inset 0 1px 0 rgba(255, 232, 190, 0.18)",
+          textMain: "#fff6f0", textSoft: "#f2ccd0", textMuted: "rgba(242, 204, 208, 0.68)",
+          snowBody: "rgba(255, 250, 246, 0.94)", snowShadow: "rgba(232, 196, 196, 0.40)",
+          snowCrest: "rgba(255, 255, 255, 0.98)", flakeRgb: "255,248,242", treeRim: "rgba(255,248,242,0.88)",
+          iconStroke: "#fff6f0",
+        },
+        frost: {
+          labelZh: "霜雪", labelEn: "Frost", dot: "#cfe4fa", isLight: true,
+          accent: "#1864ab", accentFg: "#ffffff",
+          accentSoft: "rgba(24, 100, 171, 0.12)", accentGlow: "rgba(24, 100, 171, 0.24)",
+          offRed: "#c92a2a", badgeBg: "#c92a2a", badgeFg: "#ffffff",
+          workBg: "#b45309", workFg: "#ffffff",
+          bg: "radial-gradient(120% 72% at 88% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 56%), linear-gradient(170deg, #e8f2fc 0%, #f4f9ff 56%, #ddeaf7 100%)",
+          triggerBg: "linear-gradient(135deg, #eef5fd 0%, #dfecf9 100%)",
+          surfaceBg: "rgba(255, 255, 255, 0.62)", hoverBg: "rgba(26, 43, 66, 0.06)",
+          divider: "rgba(26, 43, 66, 0.11)", panelBorder: "rgba(120, 160, 204, 0.34)",
+          shadow: "0 16px 42px rgba(20, 44, 78, 0.18), 0 0 0 1px rgba(120, 160, 204, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+          textMain: "#1a2b42", textSoft: "#435c7d", textMuted: "rgba(52, 78, 110, 0.72)",
+          snowBody: "rgba(255, 255, 255, 0.96)", snowShadow: "rgba(148, 190, 232, 0.56)",
+          snowCrest: "rgba(255, 255, 255, 1)", flakeRgb: "130,175,222", treeRim: "rgba(182,212,240,0.92)",
+          iconStroke: "#1864ab",
+        },
+        pine: {
+          labelZh: "松针", labelEn: "Pine", dot: "#2f9e44", isLight: false,
+          accent: "#52cf72", accentFg: "#0a2217",
+          accentSoft: "rgba(82, 207, 114, 0.20)", accentGlow: "rgba(82, 207, 114, 0.34)",
+          offRed: "#ff8787", badgeBg: "#d63939", badgeFg: "#ffffff",
+          workBg: "#f59f00", workFg: "#1a1200",
+          bg: "radial-gradient(120% 75% at 88% 0%, rgba(255, 224, 130, 0.14) 0%, transparent 54%), linear-gradient(170deg, #0f2920 0%, #15382b 55%, #0c2119 100%)",
+          triggerBg: "linear-gradient(135deg, #123125 0%, #1a4435 100%)",
+          surfaceBg: "rgba(255, 255, 255, 0.06)", hoverBg: "rgba(255, 255, 255, 0.11)",
+          divider: "rgba(200, 235, 215, 0.11)", panelBorder: "rgba(150, 218, 178, 0.24)",
+          shadow: "0 18px 46px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(150, 218, 178, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+          textMain: "#f2f8f4", textSoft: "#bdd8c9", textMuted: "rgba(189, 216, 201, 0.64)",
+          snowBody: "rgba(242, 250, 246, 0.94)", snowShadow: "rgba(155, 205, 182, 0.42)",
+          snowCrest: "rgba(255, 255, 255, 0.98)", flakeRgb: "235,248,242", treeRim: "rgba(240,250,246,0.86)",
+          iconStroke: "#eef8f2",
+        },
+      };
+      const XMAS_PALETTE_ORDER = ["night", "ruby", "frost", "pine"];
+      const XMAS_STORAGE_KEY = "dsh-lunar-clock:xmasPalette";
+      function readXmasPalette() {
+        try {
+          const v = localStorage.getItem(XMAS_STORAGE_KEY);
+          return v && XMAS_PALETTES[v] ? v : "night";
+        } catch (e) {
+          return "night";
+        }
+      }
 
       /* ---------------- ganzhi / zodiac ---------------- */
       const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
@@ -1067,14 +1150,14 @@
         );
       }
 
-      function TriggerBadgeIcon({ skinKey, accent }) {
+      function TriggerBadgeIcon({ skinKey, accent, stroke }) {
         if (skinKey === "christmas") {
           return React.createElement(
             "svg",
             { width: 14, height: 14, viewBox: "0 0 16 16", "aria-hidden": "true" },
             React.createElement("path", {
               d: "M8 1.5v13M2.4 4.8l11.2 6.4M13.6 4.8L2.4 11.2M6.4 3l1.6 1.3L9.6 3M6.4 13l1.6-1.3L9.6 13",
-              fill: "none", stroke: "#eef8f2", strokeWidth: 1.35, strokeLinecap: "round", strokeLinejoin: "round",
+              fill: "none", stroke: stroke || "#eef6ff", strokeWidth: 1.35, strokeLinecap: "round", strokeLinejoin: "round",
             }),
           );
         }
@@ -1135,6 +1218,357 @@
           React.createElement("line", { x1: 15.2, y1: 38.5, x2: 14, y2: 46, stroke: "#ffd866", strokeWidth: 1, strokeLinecap: "round", opacity: 0.85 }),
           React.createElement("line", { x1: 20.8, y1: 38.5, x2: 22, y2: 46, stroke: "#ffd866", strokeWidth: 1, strokeLinecap: "round", opacity: 0.85 }),
         );
+      }
+
+      /* Interactive snowfall canvas: flakes drift down, settle into a soft
+         snowbank along the bottom ledge of the panel, and moving the pointer
+         pushes falling flakes and sweeps snow puffs away. Listens on hostRef
+         so calendar buttons on top remain fully clickable. */
+      function SnowCanvas({ hostRef, snowTheme }) {
+        const canvasRef = useRef(null);
+        const themeRef = useRef(snowTheme);
+        themeRef.current = snowTheme;
+
+        useEffect(() => {
+          const canvas = canvasRef.current;
+          const host = hostRef.current;
+          if (!canvas || !host) return undefined;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return undefined;
+
+          const reduced =
+            typeof window !== "undefined" &&
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+          const BIN_W = 2;
+          const MAX_PILE = 28;
+          let width = Math.max(120, host.clientWidth || 344);
+          let height = Math.max(200, host.clientHeight || 580);
+          let dpr = Math.min(2, window.devicePixelRatio || 1);
+          let bins = Math.ceil(width / BIN_W) + 1;
+          let pile = new Float32Array(bins);
+          let sparkles = [];
+
+          function seedPile() {
+            for (let i = 0; i < bins; i++) {
+              const u = i / Math.max(1, bins - 1);
+              // Gentle resting dusting right from frame 1 so the bank reads
+              // immediately and is ready to sweep.
+              pile[i] = 5.5 + Math.sin(u * Math.PI * 3.1 + 0.4) * 2.0 + Math.sin(u * Math.PI * 7.2) * 0.7;
+            }
+            sparkles = [];
+            for (let i = 0; i < 16; i++) {
+              sparkles.push({ u: (i + 0.5) / 16 + (Math.random() - 0.5) * 0.04, phase: Math.random() * Math.PI * 2 });
+            }
+          }
+
+          function resize() {
+            const nw = Math.max(120, host.clientWidth || 344);
+            const nh = Math.max(200, host.clientHeight || 580);
+            dpr = Math.min(2, window.devicePixelRatio || 1);
+            const oldBins = bins;
+            const oldPile = pile;
+            width = nw;
+            height = nh;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            canvas.style.width = width + "px";
+            canvas.style.height = height + "px";
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            bins = Math.ceil(width / BIN_W) + 1;
+            if (oldBins !== bins) {
+              pile = new Float32Array(bins);
+              for (let i = 0; i < bins; i++) {
+                const srcIdx = Math.min(oldBins - 1, Math.round((i / Math.max(1, bins - 1)) * (oldBins - 1)));
+                pile[i] = oldPile[srcIdx] || 5;
+              }
+            }
+          }
+
+          resize();
+          seedPile();
+
+          const FLAKE_COUNT = 54;
+          const flakes = [];
+          function makeFlake(randomY) {
+            const r = 1.0 + Math.random() * 2.2;
+            return {
+              x: Math.random() * width,
+              y: randomY ? Math.random() * (height - 20) : -6 - Math.random() * 30,
+              vx: (Math.random() - 0.5) * 10,
+              vy: 20 + r * 11 + Math.random() * 14,
+              r,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.42 + (r / 3.2) * 0.52,
+            };
+          }
+          for (let i = 0; i < FLAKE_COUNT; i++) flakes.push(makeFlake(true));
+
+          const bursts = [];
+          const pointer = { active: false, x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, t: 0 };
+
+          function pileAt(x) {
+            const i = Math.max(0, Math.min(bins - 1, Math.round(x / BIN_W)));
+            return pile[i];
+          }
+
+          function deposit(x, amount) {
+            const center = Math.round(x / BIN_W);
+            const spread = 4;
+            for (let k = -spread; k <= spread; k++) {
+              const idx = center + k;
+              if (idx < 0 || idx >= bins) continue;
+              const w = Math.exp(-(k * k) / 5.5);
+              pile[idx] = Math.min(MAX_PILE, pile[idx] + amount * w);
+            }
+          }
+
+          function sweepSegment(x0, y0, x1, y1, vx, vy) {
+            const dist = Math.hypot(x1 - x0, y1 - y0);
+            const steps = Math.max(1, Math.ceil(dist / 6));
+            const radius = 22;
+            const speed = Math.min(900, Math.hypot(vx, vy));
+            for (let s = 0; s <= steps; s++) {
+              const u = s / steps;
+              const cx = x0 + (x1 - x0) * u;
+              const cy = y0 + (y1 - y0) * u;
+              const iMin = Math.max(0, Math.floor((cx - radius) / BIN_W));
+              const iMax = Math.min(bins - 1, Math.ceil((cx + radius) / BIN_W));
+              for (let i = iMin; i <= iMax; i++) {
+                const bx = i * BIN_W;
+                const dx = bx - cx;
+                const norm = Math.abs(dx) / radius;
+                if (norm >= 1) continue;
+                const topY = height - pile[i];
+                // Sweeping near the snowbank surface or below clears it away.
+                if (cy < topY - 24) continue;
+                const carve = (1 - norm * norm) * (0.48 + (speed / 900) * 0.42);
+                const prev = pile[i];
+                const next = Math.max(0.6, prev * (1 - carve));
+                const removed = prev - next;
+                if (removed > 0.08) {
+                  pile[i] = next;
+                  if (bursts.length < 180 && Math.random() < Math.min(0.65, removed * 0.35)) {
+                    const dir = vx === 0 ? (dx < 0 ? -1 : 1) : Math.sign(vx);
+                    bursts.push({
+                      x: bx,
+                      y: topY + Math.random() * 3,
+                      vx: dir * (30 + Math.random() * 85) + vx * 0.12 + (Math.random() - 0.5) * 40,
+                      vy: -45 - Math.random() * 90 + Math.min(0, vy * 0.15),
+                      r: 1.1 + Math.random() * 2.1,
+                      life: 0.45 + Math.random() * 0.45,
+                      age: 0,
+                    });
+                  }
+                }
+              }
+            }
+          }
+
+          function onPointerMove(ev) {
+            const rect = canvas.getBoundingClientRect();
+            const x = ev.clientX - rect.left;
+            const y = ev.clientY - rect.top;
+            const now = performance.now();
+            if (!pointer.active || now - pointer.t > 120) {
+              pointer.active = true;
+              pointer.x = pointer.px = x;
+              pointer.y = pointer.py = y;
+              pointer.vx = 0;
+              pointer.vy = 0;
+              pointer.t = now;
+              return;
+            }
+            const dt = Math.max(0.008, (now - pointer.t) / 1000);
+            const vx = (x - pointer.x) / dt;
+            const vy = (y - pointer.y) / dt;
+            pointer.px = pointer.x;
+            pointer.py = pointer.y;
+            pointer.x = x;
+            pointer.y = y;
+            pointer.vx = vx;
+            pointer.vy = vy;
+            pointer.t = now;
+            sweepSegment(pointer.px, pointer.py, x, y, vx, vy);
+          }
+          function onPointerLeave() {
+            pointer.active = false;
+          }
+          host.addEventListener("pointermove", onPointerMove, { passive: true });
+          host.addEventListener("pointerleave", onPointerLeave, { passive: true });
+
+          let ro = null;
+          if (typeof ResizeObserver === "function") {
+            ro = new ResizeObserver(resize);
+            ro.observe(host);
+          }
+
+          function relaxPile() {
+            // Gentle avalanche diffusion keeps swept troughs soft and natural.
+            const maxDiff = 1.65;
+            for (let i = 1; i < bins; i++) {
+              const d = pile[i] - pile[i - 1];
+              if (d > maxDiff) {
+                const shift = (d - maxDiff) * 0.25;
+                pile[i] -= shift;
+                pile[i - 1] += shift;
+              } else if (d < -maxDiff) {
+                const shift = (-d - maxDiff) * 0.25;
+                pile[i] += shift;
+                pile[i - 1] -= shift;
+              }
+            }
+          }
+
+          function drawBank(offsetY, fillStyle, strokeStyle) {
+            ctx.beginPath();
+            ctx.moveTo(0, height + 2);
+            ctx.lineTo(0, height - pile[0] - offsetY);
+            for (let i = 1; i < bins - 1; i++) {
+              const x0 = i * BIN_W;
+              const y0 = height - pile[i] - offsetY;
+              const x1 = (i + 1) * BIN_W;
+              const y1 = height - pile[i + 1] - offsetY;
+              ctx.quadraticCurveTo(x0, y0, (x0 + x1) * 0.5, (y0 + y1) * 0.5);
+            }
+            const lastX = (bins - 1) * BIN_W;
+            ctx.lineTo(width, height - pile[bins - 1] - offsetY);
+            ctx.lineTo(width, height + 2);
+            ctx.closePath();
+            ctx.fillStyle = fillStyle;
+            ctx.fill();
+            if (strokeStyle) {
+              ctx.beginPath();
+              ctx.moveTo(0, height - pile[0] - offsetY);
+              for (let i = 1; i < bins - 1; i++) {
+                const x0 = i * BIN_W;
+                const y0 = height - pile[i] - offsetY;
+                const x1 = (i + 1) * BIN_W;
+                const y1 = height - pile[i + 1] - offsetY;
+                ctx.quadraticCurveTo(x0, y0, (x0 + x1) * 0.5, (y0 + y1) * 0.5);
+              }
+              ctx.lineTo(lastX, height - pile[bins - 1] - offsetY);
+              ctx.strokeStyle = strokeStyle;
+              ctx.lineWidth = 1.25;
+              ctx.stroke();
+            }
+          }
+
+          function drawFrame(tSec) {
+            const th = themeRef.current;
+            ctx.clearRect(0, 0, width, height);
+
+            // Falling flakes
+            for (let i = 0; i < flakes.length; i++) {
+              const f = flakes[i];
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(" + th.flakeRgb + "," + f.alpha.toFixed(2) + ")";
+              ctx.fill();
+            }
+
+            // Snowbank back shadow ridge + main creamy drift + sparkling crest
+            drawBank(2.4, th.snowShadow, null);
+            drawBank(0, th.snowBody, th.snowCrest);
+            for (let i = 0; i < sparkles.length; i++) {
+              const sp = sparkles[i];
+              const x = sp.u * width;
+              const h = pileAt(x);
+              if (h < 3.5) continue;
+              const a = 0.25 + 0.55 * Math.max(0, Math.sin(tSec * 2.2 + sp.phase));
+              ctx.beginPath();
+              ctx.arc(x, height - h + 2.2, 1.0, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(255,255,255," + a.toFixed(2) + ")";
+              ctx.fill();
+            }
+
+            // Swept burst puffs
+            for (let i = 0; i < bursts.length; i++) {
+              const b = bursts[i];
+              const alpha = Math.max(0, 1 - b.age / b.life) * 0.9;
+              ctx.beginPath();
+              ctx.arc(b.x, b.y, b.r * (0.7 + 0.5 * (1 - b.age / b.life)), 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(" + th.flakeRgb + "," + alpha.toFixed(2) + ")";
+              ctx.fill();
+            }
+          }
+
+          if (reduced) {
+            drawFrame(0);
+            return () => {
+              host.removeEventListener("pointermove", onPointerMove);
+              host.removeEventListener("pointerleave", onPointerLeave);
+              if (ro) ro.disconnect();
+            };
+          }
+
+          let raf = 0;
+          let lastTs = 0;
+          function tick(ts) {
+            if (!lastTs) lastTs = ts;
+            const dt = Math.min(0.05, (ts - lastTs) / 1000);
+            lastTs = ts;
+            const tSec = ts / 1000;
+
+            const hasRecentPointer = pointer.active && performance.now() - pointer.t < 150;
+            for (let i = 0; i < flakes.length; i++) {
+              const f = flakes[i];
+              if (hasRecentPointer) {
+                const dx = f.x - pointer.x;
+                const dy = f.y - pointer.y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < 1600 && d2 > 1) {
+                  const d = Math.sqrt(d2);
+                  const push = (1 - d / 40) * 140 * dt;
+                  f.vx += (dx / d) * push + pointer.vx * 0.04 * dt;
+                }
+              }
+              f.vx *= 0.96;
+              f.x += (f.vx + Math.sin(tSec * 1.1 + f.phase) * 12) * dt;
+              f.y += f.vy * dt;
+              if (f.x < -6) f.x = width + 4;
+              if (f.x > width + 6) f.x = -4;
+              const ground = height - pileAt(f.x);
+              if (f.y >= ground) {
+                // Softly add snow mass so drifts build visibly over ~20-30s.
+                deposit(f.x, 0.34 + f.r * 0.14);
+                flakes[i] = makeFlake(false);
+              }
+            }
+
+            for (let i = bursts.length - 1; i >= 0; i--) {
+              const b = bursts[i];
+              b.age += dt;
+              if (b.age >= b.life || b.y > height + 8) {
+                bursts.splice(i, 1);
+                continue;
+              }
+              b.vy += 260 * dt;
+              b.vx *= 0.96;
+              b.x += b.vx * dt;
+              b.y += b.vy * dt;
+            }
+
+            relaxPile();
+            drawFrame(tSec);
+            raf = requestAnimationFrame(tick);
+          }
+          raf = requestAnimationFrame(tick);
+
+          return () => {
+            cancelAnimationFrame(raf);
+            host.removeEventListener("pointermove", onPointerMove);
+            host.removeEventListener("pointerleave", onPointerLeave);
+            if (ro) ro.disconnect();
+          };
+        }, [hostRef]);
+
+        return React.createElement("canvas", {
+          ref: canvasRef,
+          "aria-hidden": "true",
+          style: { position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" },
+        });
       }
 
       function useNow(intervalMs) {
@@ -1398,9 +1832,12 @@
 
         /* ---- seasonal skin ---- */
         const [skinPref, setSkinPref] = useState(readSkinPref);
+        const [xmasPref, setXmasPref] = useState(readXmasPalette);
         const autoSkin = autoSkinFor(bj.y, bj.m, bj.d);
         const skinKey = skinPref === "auto" ? autoSkin : skinPref;
-        const skin = SKINS[skinKey] || SKINS.classic;
+        const baseSkin = SKINS[skinKey] || SKINS.classic;
+        const xmasPal = XMAS_PALETTES[xmasPref] || XMAS_PALETTES.night;
+        const skin = skinKey === "christmas" ? { ...baseSkin, ...xmasPal } : baseSkin;
         const chooseSkin = useCallback((key) => {
           setSkinPref(key);
           try {
@@ -1409,7 +1846,17 @@
             /* storage unavailable: the choice simply lives for the session */
           }
         }, []);
+        const chooseXmasPalette = useCallback((key) => {
+          if (!XMAS_PALETTES[key]) return;
+          setXmasPref(key);
+          try {
+            localStorage.setItem(XMAS_STORAGE_KEY, key);
+          } catch (e) {
+            /* ignore storage failure */
+          }
+        }, []);
         const isThemed = Boolean(skin.bg);
+        const isLightSkin = Boolean(skin.isLight);
         const accent = skin.accent || "var(--dsw-alias-brand-primary)";
         const accentFg = skin.accentFg || "var(--dsw-alias-label-primary-inverted, #ffffff)";
         const accentSoft = skin.accentSoft || "color-mix(in srgb, var(--dsw-alias-brand-primary) 13%, transparent)";
@@ -1437,21 +1884,7 @@
             return React.createElement(
               "div",
               { style: { position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
-              SNOWFLAKES.map((f, i) =>
-                React.createElement("span", {
-                  key: "sn" + i,
-                  className: "lc-snow",
-                  style: {
-                    position: "absolute", display: "block", top: -10, left: f.left,
-                    width: f.size, height: f.size, borderRadius: "50%",
-                    background: i % 3 === 0 ? "rgba(255,255,255,0.92)" : "rgba(235,248,242," + f.opacity + ")",
-                    boxShadow: parseFloat(f.size) >= 5.5 ? "0 0 6px rgba(255,255,255,0.55)" : "none",
-                    filter: i % 4 === 0 ? "blur(0.7px)" : "none",
-                    animationDuration: f.duration, animationDelay: f.delay,
-                    "--lc-drift": f.drift,
-                  },
-                }),
-              ),
+              React.createElement(SnowCanvas, { hostRef: panelRef, snowTheme: xmasPal }),
               React.createElement(
                 "svg",
                 {
@@ -1468,14 +1901,14 @@
                     React.createElement("stop", { offset: "100%", stopColor: "#ffe066", stopOpacity: 0 }),
                   ),
                 ),
-                React.createElement("ellipse", { cx: 24, cy: 52, rx: 12.5, ry: 2.3, fill: "rgba(238,248,244,0.78)" }),
+                React.createElement("ellipse", { cx: 24, cy: 52, rx: 12.5, ry: 2.3, fill: xmasPal.treeRim }),
                 React.createElement("rect", { x: 20.5, y: 45, width: 7, height: 7, rx: 1.4, fill: "#7c4d2b" }),
                 React.createElement("path", { d: "M24 25 L43 44.5 Q43.8 45.8 42 45.8 L6 45.8 Q4.2 45.8 5 44.5 Z", fill: "#22824b" }),
                 React.createElement("path", { d: "M24 18 L38.5 34.5 Q39.3 35.8 37.5 35.8 L10.5 35.8 Q8.7 35.8 9.5 34.5 Z", fill: "#2b9658" }),
                 React.createElement("path", { d: "M24 11.5 L33.5 24.5 Q34.3 25.8 32.5 25.8 L15.5 25.8 Q13.7 25.8 14.5 24.5 Z", fill: "#38ad69" }),
-                React.createElement("path", { d: "M15.4 25.3 Q20 26.9 24 25.6 Q28 26.9 32.6 25.3", fill: "none", stroke: "rgba(240,250,246,0.82)", strokeWidth: 1.5, strokeLinecap: "round" }),
-                React.createElement("path", { d: "M10.5 35.3 Q17 37.2 24 35.5 Q31 37.2 37.5 35.3", fill: "none", stroke: "rgba(240,250,246,0.82)", strokeWidth: 1.5, strokeLinecap: "round" }),
-                React.createElement("path", { d: "M6.2 45.2 Q15 47.2 24 45.4 Q33 47.2 41.8 45.2", fill: "none", stroke: "rgba(240,250,246,0.82)", strokeWidth: 1.5, strokeLinecap: "round" }),
+                React.createElement("path", { d: "M15.4 25.3 Q20 26.9 24 25.6 Q28 26.9 32.6 25.3", fill: "none", stroke: xmasPal.treeRim, strokeWidth: 1.5, strokeLinecap: "round" }),
+                React.createElement("path", { d: "M10.5 35.3 Q17 37.2 24 35.5 Q31 37.2 37.5 35.3", fill: "none", stroke: xmasPal.treeRim, strokeWidth: 1.5, strokeLinecap: "round" }),
+                React.createElement("path", { d: "M6.2 45.2 Q15 47.2 24 45.4 Q33 47.2 41.8 45.2", fill: "none", stroke: xmasPal.treeRim, strokeWidth: 1.5, strokeLinecap: "round" }),
                 React.createElement("path", { d: "M17.5 21.8 Q24 25.4 30.2 21.4", fill: "none", stroke: "rgba(255,222,120,0.82)", strokeWidth: 1.1, strokeLinecap: "round" }),
                 React.createElement("path", { d: "M13.5 31.2 Q24 35.6 34.5 30.8", fill: "none", stroke: "rgba(255,222,120,0.82)", strokeWidth: 1.1, strokeLinecap: "round" }),
                 React.createElement("path", { d: "M9.8 41.0 Q24 45.6 38.0 40.5", fill: "none", stroke: "rgba(255,222,120,0.82)", strokeWidth: 1.1, strokeLinecap: "round" }),
@@ -1775,14 +2208,19 @@
                   "--lc-text-main": textMain,
                   "--lc-text-soft": textSoft,
                   "--lc-accent": accent,
-                  "--lc-scroll-thumb": isThemed ? "rgba(255,255,255,0.22)" : "color-mix(in srgb, var(--dsw-alias-label-secondary) 32%, transparent)",
+                  "--lc-scroll-thumb": isThemed
+                    ? (isLightSkin ? "rgba(26,43,66,0.22)" : "rgba(255,255,255,0.22)")
+                    : "color-mix(in srgb, var(--dsw-alias-label-secondary) 32%, transparent)",
                 },
                 role: "dialog", "aria-label": t("ariaPanel"),
               },
               renderDeco(),
               React.createElement(
                 "div",
-                { ref: scrollRef, className: "lc-scroll", style: S.panelScroll },
+                {
+                  ref: scrollRef, className: "lc-scroll",
+                  style: { ...S.panelScroll, paddingBottom: skin.deco === "snow" ? 28 : 0 },
+                },
                 React.createElement(
                   "div",
                   {
@@ -2003,6 +2441,53 @@
                   React.createElement("div", { key: "q" + quoteIndex, className: "lc-quote-in", style: { ...S.quoteText, color: textMain } }, quoteText),
                   React.createElement("div", { style: { ...S.quoteSrc, color: textMuted } }, "— " + quoteSrc),
                 ),
+                skinKey === "christmas"
+                  ? React.createElement(
+                      "div",
+                      {
+                        key: "xmaspal",
+                        style: {
+                          display: "flex", alignItems: "center", justifyContent: "space-between",
+                          gap: 8, margin: "8px 12px 0", padding: "6px 2px 2px",
+                          borderTop: "1px solid " + divider,
+                        },
+                      },
+                      React.createElement(
+                        "div",
+                        { style: { display: "flex", alignItems: "center", gap: 6 } },
+                        React.createElement(
+                          "span",
+                          { style: { fontSize: 10, fontWeight: 600, color: textMuted, whiteSpace: "nowrap" } },
+                          t("xmasPaletteLabel") + " · " + (isZhLocale ? xmasPal.labelZh : xmasPal.labelEn),
+                        ),
+                        XMAS_PALETTE_ORDER.map((pk) => {
+                          const pObj = XMAS_PALETTES[pk];
+                          const selP = xmasPref === pk;
+                          const pLabel = isZhLocale ? pObj.labelZh : pObj.labelEn;
+                          return React.createElement(
+                            "button",
+                            {
+                              key: "xp" + pk, type: "button",
+                              "aria-label": pLabel, "aria-pressed": selP, title: pLabel,
+                              className: "lc-swatch",
+                              onClick: () => chooseXmasPalette(pk),
+                              style: {
+                                width: 14, height: 14, borderRadius: "50%", padding: 0, cursor: "pointer",
+                                border: selP ? "2px solid " + textMain : "1.5px solid " + (isLightSkin ? "rgba(26,43,66,0.22)" : "rgba(255,255,255,0.28)"),
+                                background: pObj.dot,
+                                boxShadow: selP ? "0 0 0 2px " + pObj.dot + "66" : "none",
+                              },
+                            },
+                          );
+                        }),
+                      ),
+                      React.createElement(
+                        "span",
+                        { style: { fontSize: 10, color: textMuted, whiteSpace: "nowrap", opacity: 0.85 } },
+                        t("xmasSweepHint"),
+                      ),
+                    )
+                  : null,
                 React.createElement(
                   "div",
                   { key: "skinrow", style: { ...S.skinRow, borderTop: "1px solid " + divider } },
@@ -2038,6 +2523,7 @@
                         );
                       }
                       const sk = SKINS[key];
+                      const dotCol = key === "christmas" ? xmasPal.dot : sk.dot;
                       const label = isZhLocale ? sk.labelZh : sk.labelEn;
                       return React.createElement(
                         "button",
@@ -2050,10 +2536,10 @@
                           onClick: () => chooseSkin(key),
                           style: {
                             width: 16, height: 16, borderRadius: "50%", padding: 0, cursor: "pointer",
-                            border: isSelected ? "2px solid " + textMain : "1.5px solid rgba(255,255,255,0.28)",
-                            background: sk.dot,
+                            border: isSelected ? "2px solid " + textMain : "1.5px solid " + (isLightSkin ? "rgba(26,43,66,0.22)" : "rgba(255,255,255,0.28)"),
+                            background: dotCol,
                             boxShadow: isSelected
-                              ? "0 0 0 2px " + sk.dot + "66, 0 2px 6px rgba(0,0,0,0.28)"
+                              ? "0 0 0 2px " + dotCol + "66, 0 2px 6px rgba(0,0,0,0.24)"
                               : "inset 0 1px 1px rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.2)",
                           },
                         },
@@ -2070,7 +2556,9 @@
           color: textMain,
           background: skin.triggerBg || "var(--dsw-alias-button-floating-fill, var(--dsw-alias-bg-overlay))",
           boxShadow: isThemed
-            ? "0 6px 20px rgba(0,0,0,0.34), 0 0 0 1px " + skin.panelBorder + ", inset 0 1px 0 rgba(255,255,255,0.14)"
+            ? (isLightSkin
+                ? "0 6px 18px rgba(20,44,78,0.16), 0 0 0 1px " + skin.panelBorder + ", inset 0 1px 0 rgba(255,255,255,0.9)"
+                : "0 6px 20px rgba(0,0,0,0.34), 0 0 0 1px " + skin.panelBorder + ", inset 0 1px 0 rgba(255,255,255,0.14)")
             : "0 4px 18px rgba(0,0,0,0.14), 0 0 0 1px var(--dsw-alias-border-l1), inset 0 1px 0 rgba(255,255,255,0.08)",
         };
 
@@ -2128,7 +2616,7 @@
               React.createElement(
                 "span",
                 { style: { ...S.triggerIcon, background: accentSoft } },
-                React.createElement(TriggerBadgeIcon, { skinKey, accent }),
+                React.createElement(TriggerBadgeIcon, { skinKey, accent, stroke: skinKey === "christmas" ? xmasPal.iconStroke : undefined }),
               ),
               React.createElement(
                 "span",
