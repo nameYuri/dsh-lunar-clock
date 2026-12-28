@@ -1261,26 +1261,30 @@
           if (skin.deco === "snow") {
             return React.createElement(
               "div",
-              { style: { position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
-              SNOWFLAKES.map((f, i) =>
+              { style: { position: "sticky", top: 0, height: 0, zIndex: 3, pointerEvents: "none" }, "aria-hidden": "true" },
+              React.createElement(
+                "div",
+                { style: { position: "absolute", left: 0, right: 0, top: 0, height: 600, overflow: "hidden" } },
+                SNOWFLAKES.map((f, i) =>
                 React.createElement("span", {
                   key: "sn" + i,
                   className: "lc-snow",
                   style: {
-                    position: "absolute", top: -8, left: f.left,
+                    position: "absolute", display: "block", top: -8, left: f.left,
                     width: f.size, height: f.size, borderRadius: "50%",
                     background: "rgba(255,255,255," + f.opacity + ")",
                     animationDuration: f.duration, animationDelay: f.delay,
                     "--lc-drift": f.drift,
                   },
                 }),
+                ),
               ),
             );
           }
           if (skin.deco === "lanterns") {
             return React.createElement(
               "div",
-              { style: { position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              { style: { position: "sticky", top: 0, height: 0, zIndex: 3, pointerEvents: "none" }, "aria-hidden": "true" },
               React.createElement("span", { className: "lc-sway", style: { position: "absolute", top: -4, right: 18, fontSize: 26, transformOrigin: "top center", filter: "drop-shadow(0 2px 6px rgba(255,120,0,0.45))" } }, "🏮"),
               React.createElement("span", { className: "lc-sway", style: { position: "absolute", top: -2, right: 64, fontSize: 18, transformOrigin: "top center", animationDelay: "-1.2s", opacity: 0.9, filter: "drop-shadow(0 2px 5px rgba(255,120,0,0.4))" } }, "🏮"),
             );
@@ -1288,7 +1292,7 @@
           if (skin.deco === "moon") {
             return React.createElement(
               "div",
-              { style: { position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              { style: { position: "sticky", top: 0, height: 0, zIndex: 3, pointerEvents: "none" }, "aria-hidden": "true" },
               React.createElement("span", {
                 style: {
                   position: "absolute", top: 10, right: 22, width: 34, height: 34, borderRadius: "50%",
@@ -1513,7 +1517,10 @@
                 ref: panelRef,
                 style: {
                   ...S.panel,
-                  ...(skin.bg ? { background: skin.bg, position: "relative" } : {}),
+                  // Only the backdrop is swapped — never `position`: the
+                  // panel must stay fixed, and an in-flow fallback here once
+                  // broke the whole layout whenever a seasonal skin applied.
+                  ...(skin.bg ? { background: skin.bg } : {}),
                 },
                 role: "dialog", "aria-label": t("ariaPanel"),
               },
