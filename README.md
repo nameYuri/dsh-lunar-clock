@@ -17,6 +17,7 @@
   - 月/年选择层用滚轮与箭头翻页（年 / 十年）；日视图箭头一次翻一屏（6 行）
 - **国务院放假调休标记**：休/班角标，数据照录国办发明电〔2024〕12号、〔2025〕7号、〔2026〕10号原文（覆盖 2025–2027 年 10 月）
 - **近期假期倒计时**（面板底部）
+- **每日一句**：面板底部每天展示一条名著经典原文（论语/孟子/老庄/史记/周易/唐诗宋词/四大名著，共 170 条，按一年中的日序轮换，一年内不重样），可点「换一句」手动切换——全部内置离线
 - **点任意日期查看详情**：面板头部切换为该日的完整农历、节气、干支生肖年
 - 农历与节气由天文算法本地计算（1900–2100 年），**不联网、不读写任何数据**
 - 中英双语界面，跟随宿主语言
@@ -77,6 +78,7 @@ A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin tha
   - In the pickers, wheel and arrows page by year / decade; in the day strip the arrows page one screen (6 rows)
 - **Official PRC holiday adjustments**: 休/班 (off/work) corner badges, transcribed verbatim from the State Council notices 国办发明电〔2024〕12号, 〔2025〕7号 and 〔2026〕10号 (covering 2025 through October 2027)
 - **Upcoming-holiday countdowns** at the panel footer
+- **Quote of the day**: a verbatim line from Chinese classics at the panel bottom (Analects, Mencius, Laozi/Zhuangzi, Records of the Grand Historian, the Book of Changes, Tang/Song poetry and the four great novels — 170 entries rotating by day-of-year, no repeats within a year), with a shuffle button; all bundled offline
 - **Click any day for details**: the header switches to that day's full lunar date, solar term and ganzhi/zodiac year
 - Lunar months and solar terms are computed locally with astronomical algorithms (valid 1900–2100); **no network, no data access**
 - Bilingual UI (zh/en) following the host locale
