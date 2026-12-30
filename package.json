@@ -1,6 +1,6 @@
 {
   "name": "dsh-lunar-clock",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Windows-11-style taskbar clock and lunar calendar panel for DeepSeek Harness: live clock, Chinese lunar dates, solar terms, festivals and official PRC holiday/workday marks.",
   "license": "MIT",
   "type": "module",
