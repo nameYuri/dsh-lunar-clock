@@ -348,6 +348,12 @@
         skinAutoHint: "跟随节日",
         xmasPaletteLabel: "圣诞配色",
         xmasSweepHint: "滑扫积雪",
+        offBadge: "{name}假期",
+        workBadge: "调休补班",
+        settingsBtn: "外观与显示",
+        showSeconds: "显示秒数",
+        compactClock: "极简模式",
+        dragHint: "可拖至四角吸附",
         holidayRange: "{m1}月{d1}日–{m2}月{d2}日 共{days}天",
         holidayOneDay: "{m1}月{d1}日 共1天",
         "holiday.newyear": "元旦",
@@ -410,6 +416,12 @@
         skinAutoHint: "follows the season",
         xmasPaletteLabel: "Palette",
         xmasSweepHint: "Swipe snow",
+        offBadge: "{name}",
+        workBadge: "Workday",
+        settingsBtn: "Appearance & display",
+        showSeconds: "Seconds",
+        compactClock: "Minimal",
+        dragHint: "Drag to any corner",
         holidayRange: "{m1}/{d1}–{m2}/{d2}, {days} days",
         holidayOneDay: "{m1}/{d1}, 1 day",
         "holiday.newyear": "New Year's Day",
@@ -895,6 +907,27 @@
           return "night";
         }
       }
+      const CORNER_STORAGE_KEY = "dsh-lunar-clock:corner";
+      function readCornerPref() {
+        try {
+          const v = localStorage.getItem(CORNER_STORAGE_KEY);
+          return v === "br" || v === "bl" || v === "tr" || v === "tl" ? v : "br";
+        } catch (e) {
+          return "br";
+        }
+      }
+      const CLOCK_FMT_KEY = "dsh-lunar-clock:clockFmt";
+      function readClockFmt() {
+        try {
+          const raw = localStorage.getItem(CLOCK_FMT_KEY);
+          if (!raw) return { seconds: false, compact: false };
+          const p = JSON.parse(raw);
+          return { seconds: Boolean(p.seconds), compact: Boolean(p.compact) };
+        } catch (e) {
+          return { seconds: false, compact: false };
+        }
+      }
+      const GOLD_FLAKES = snowflakes(14);
 
       /* ---------------- ganzhi / zodiac ---------------- */
       const STEMS = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
@@ -1147,6 +1180,20 @@
             d: "M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3",
             fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round",
           }),
+        );
+      }
+
+      function PaletteIcon() {
+        return React.createElement(
+          "svg",
+          { width: 13, height: 13, viewBox: "0 0 16 16", "aria-hidden": "true" },
+          React.createElement("path", {
+            d: "M8 1.8a6.2 6.2 0 1 0 0 12.4c.9 0 1.5-.6 1.5-1.3 0-.4-.1-.7-.3-1-.2-.3-.3-.6-.3-.9 0-.7.6-1.2 1.3-1.2h1.3c1.5 0 2.7-1.2 2.7-2.7 0-3-2.8-5.3-6.2-5.3z",
+            fill: "none", stroke: "currentColor", strokeWidth: 1.35, strokeLinejoin: "round",
+          }),
+          React.createElement("circle", { cx: 5.2, cy: 6.8, r: 0.9, fill: "currentColor" }),
+          React.createElement("circle", { cx: 7.7, cy: 4.9, r: 0.9, fill: "currentColor" }),
+          React.createElement("circle", { cx: 10.4, cy: 6.3, r: 0.9, fill: "currentColor" }),
         );
       }
 
@@ -1574,12 +1621,13 @@
       function useNow(intervalMs) {
         const [now, setNow] = useState(() => Date.now());
         useEffect(() => {
+          const step = intervalMs === 1000 ? 1000 : 60000;
           let id;
           const tick = () => {
             setNow(Date.now());
-            id = setTimeout(tick, 60000 - (Date.now() % 60000) + 250);
+            id = setTimeout(tick, step - (Date.now() % step) + 60);
           };
-          id = setTimeout(tick, 60000 - (Date.now() % 60000) + 250);
+          id = setTimeout(tick, step - (Date.now() % step) + 60);
           return () => clearTimeout(id);
         }, [intervalMs]);
         return now;
@@ -1587,8 +1635,14 @@
 
       /* ---------------- main component ---------------- */
       function ClockCalendar({ t }) {
-        const now = useNow(60000);
+        const [clockFmt, setClockFmt] = useState(readClockFmt);
+        const now = useNow(clockFmt.seconds ? 1000 : 60000);
         const [open, setOpen] = useState(false);
+        const [showSettings, setShowSettings] = useState(false);
+        const [corner, setCorner] = useState(readCornerPref);
+        const [dragPos, setDragPos] = useState(null);
+        const dragRef = useRef(null);
+        const suppressClickRef = useRef(false);
         const triggerRef = useRef(null);
         const panelRef = useRef(null);
         const scrollRef = useRef(null);
@@ -1601,6 +1655,7 @@
             ...bd,
             hour: Math.floor(msOfDay / 3600000),
             minute: Math.floor((msOfDay % 3600000) / 60000),
+            second: Math.floor((msOfDay % 60000) / 1000),
             weekday: new Date(weekdayMs).getUTCDay(),
           };
         }, [now]);
@@ -1731,9 +1786,70 @@
 
         // Selected day driving the panel header detail; defaults to today.
         const [sel, setSel] = useState({ y: bj.y, m: bj.m, d: bj.d });
+        const selRef = useRef(sel);
+        selRef.current = sel;
         const selInfo = useMemo(() => dayInfo(sel.y, sel.m, sel.d), [sel.y, sel.m, sel.d]);
         const selLunarYear = useMemo(() => lunarYearNumberFor(sel.y, sel.m, sel.d), [sel.y, sel.m, sel.d]);
         const selWeekday = new Date(Date.UTC(sel.y, sel.m - 1, sel.d)).getUTCDay();
+
+        const updateClockFmt = useCallback((patch) => {
+          setClockFmt((prev) => {
+            const next = { ...prev, ...patch };
+            try {
+              localStorage.setItem(CLOCK_FMT_KEY, JSON.stringify(next));
+            } catch (e) {
+              /* ignore */
+            }
+            return next;
+          });
+        }, []);
+
+        const onTriggerPointerDown = useCallback((ev) => {
+          if (ev.button !== 0) return;
+          const el = triggerRef.current;
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          dragRef.current = {
+            sx: ev.clientX, sy: ev.clientY,
+            ox: rect.left, oy: rect.top,
+            w: rect.width, h: rect.height,
+            moved: false,
+          };
+          const onMove = (me) => {
+            const st = dragRef.current;
+            if (!st) return;
+            const dx = me.clientX - st.sx;
+            const dy = me.clientY - st.sy;
+            if (!st.moved && Math.hypot(dx, dy) < 6) return;
+            st.moved = true;
+            const nx = Math.max(8, Math.min(window.innerWidth - st.w - 8, st.ox + dx));
+            const ny = Math.max(8, Math.min(window.innerHeight - st.h - 8, st.oy + dy));
+            setDragPos({ x: nx, y: ny });
+          };
+          const onUp = (ue) => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            window.removeEventListener("pointercancel", onUp);
+            const st = dragRef.current;
+            dragRef.current = null;
+            if (!st || !st.moved) return;
+            suppressClickRef.current = true;
+            setTimeout(() => { suppressClickRef.current = false; }, 120);
+            const cx = st.ox + (ue.clientX - st.sx) + st.w / 2;
+            const cy = st.oy + (ue.clientY - st.sy) + st.h / 2;
+            const nextCorner = (cy < window.innerHeight / 2 ? "t" : "b") + (cx < window.innerWidth / 2 ? "l" : "r");
+            setDragPos(null);
+            setCorner(nextCorner);
+            try {
+              localStorage.setItem(CORNER_STORAGE_KEY, nextCorner);
+            } catch (e) {
+              /* ignore */
+            }
+          };
+          window.addEventListener("pointermove", onMove, { passive: true });
+          window.addEventListener("pointerup", onUp, { passive: true });
+          window.addEventListener("pointercancel", onUp, { passive: true });
+        }, []);
 
         // Mouse wheel pages the calendar exactly like Windows 11: one gesture
         // step flips one page of the current zoom level. Throttled so the
@@ -1774,14 +1890,61 @@
         }, [open]);
 
         useEffect(() => {
-          if (!open) return undefined;
+          if (!open) {
+            setShowSettings(false);
+            return undefined;
+          }
           const onPointer = (ev) => {
             const inTrigger = triggerRef.current && triggerRef.current.contains(ev.target);
             const inPanel = panelRef.current && panelRef.current.contains(ev.target);
             if (!inTrigger && !inPanel) setOpen(false);
           };
           const onKey = (ev) => {
-            if (ev.key === "Escape") setOpen(false);
+            if (ev.key === "Escape") {
+              if (showSettings) setShowSettings(false);
+              else setOpen(false);
+              return;
+            }
+            if (ev.key === "Home") {
+              ev.preventDefault();
+              resetView();
+              return;
+            }
+            if (ev.key === "PageUp") {
+              ev.preventDefault();
+              pageBy(-1);
+              return;
+            }
+            if (ev.key === "PageDown") {
+              ev.preventDefault();
+              pageBy(1);
+              return;
+            }
+            const delta =
+              ev.key === "ArrowLeft" ? -1
+                : ev.key === "ArrowRight" ? 1
+                  : ev.key === "ArrowUp" ? -7
+                    : ev.key === "ArrowDown" ? 7
+                      : 0;
+            if (delta && zoomRef.current === "day") {
+              ev.preventDefault();
+              const cur = selRef.current;
+              const nextMs = Date.UTC(cur.y, cur.m - 1, cur.d) + delta * 86400000;
+              const p = utcParts(nextMs);
+              if (p.y < 1900 || p.y > 2100) return;
+              setSel(p);
+              const row = rowIndexOfMs(mondayOfWeekMs(p.y, p.m, p.d));
+              const top = targetRowRef.current;
+              if (row < top) {
+                const r = clampRow(row);
+                targetRowRef.current = r;
+                setTargetRow(r);
+              } else if (row >= top + VISIBLE_ROWS) {
+                const r = clampRow(row - VISIBLE_ROWS + 1);
+                targetRowRef.current = r;
+                setTargetRow(r);
+              }
+            }
           };
           document.addEventListener("pointerdown", onPointer, true);
           document.addEventListener("keydown", onKey);
@@ -1789,7 +1952,7 @@
             document.removeEventListener("pointerdown", onPointer, true);
             document.removeEventListener("keydown", onKey);
           };
-        }, [open]);
+        }, [open, showSettings, resetView, pageBy, clampRow]);
 
         const weekdayNames = t("weekdayNames").split(",");
         const weekdayHeaders = t("weekdayHeaders").split(",");
@@ -1805,7 +1968,10 @@
           t("triggerDate", { month: bj.m, day: bj.d, weekday: weekdayChar }) +
           (cap.text ? " · " + cap.text : "");
 
-        const toggle = useCallback(() => setOpen((v) => !v), []);
+        const toggle = useCallback(() => {
+          if (suppressClickRef.current) return;
+          setOpen((v) => !v);
+        }, []);
 
         /* ---- panel ---- */
         const todayKey = dateKey(bj.y, bj.m, bj.d);
@@ -1932,6 +2098,19 @@
             return React.createElement(
               "div",
               { style: { position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", overflow: "hidden" }, "aria-hidden": "true" },
+              GOLD_FLAKES.map((f, i) =>
+                React.createElement("span", {
+                  key: "gf" + i,
+                  className: "lc-gold-flake",
+                  style: {
+                    position: "absolute", display: "block", top: -10, left: f.left,
+                    width: 4, height: 6, borderRadius: 1,
+                    background: i % 2 === 0 ? "rgba(255,216,102,0.55)" : "rgba(245,185,66,0.42)",
+                    animationDuration: f.duration, animationDelay: f.delay,
+                    "--lc-drift": f.drift,
+                  },
+                }),
+              ),
               React.createElement("div", { style: { position: "absolute", top: 0, right: 14 } }, React.createElement(LanternSvg, { size: 30, delay: "0s" })),
               React.createElement("div", { style: { position: "absolute", top: 0, right: 50, opacity: 0.88 } }, React.createElement(LanternSvg, { size: 22, delay: "-1.4s" })),
             );
@@ -1947,7 +2126,7 @@
                 React.createElement("circle", { cx: 88, cy: 26, r: 15, fill: "#ffe9a3" }),
                 React.createElement("circle", { cx: 84, cy: 21, r: 3.2, fill: "rgba(220,175,70,0.22)" }),
                 React.createElement("circle", { cx: 94, cy: 29, r: 2.3, fill: "rgba(220,175,70,0.18)" }),
-                React.createElement("path", { d: "M64 42c6-3 14-3 20 0 5-2 12-1 16 2H58c2-1 4-2 6-2z", fill: "rgba(220,234,255,0.26)" }),
+                React.createElement("path", { className: "lc-cloud", d: "M64 42c6-3 14-3 20 0 5-2 12-1 16 2H58c2-1 4-2 6-2z", fill: "rgba(220,234,255,0.30)" }),
                 React.createElement("path", { className: "lc-twinkle", d: "M42 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z", fill: "#fff7cf" }),
                 React.createElement("circle", { className: "lc-twinkle", cx: 22, cy: 22, r: 1.3, fill: "#fff8db", style: { animationDelay: "-1.1s" } }),
                 React.createElement("circle", { className: "lc-twinkle", cx: 56, cy: 28, r: 1.1, fill: "#e6f0ff", style: { animationDelay: "-0.6s" } }),
@@ -2192,6 +2371,18 @@
           : sel.y + "/" + pad(sel.m) + "/" + pad(sel.d);
         const selWeekdayBadge = isZhLocale ? "周" + selWeekdayChar : selWeekdayChar;
         const activeSkinName = isZhLocale ? skin.labelZh : skin.labelEn;
+        const isAtToday =
+          sel.y === bj.y && sel.m === bj.m && sel.d === bj.d &&
+          zoom === "day" && Math.abs(targetRow - rowForMonth(bj.y, bj.m)) <= 1;
+        const isTopCorner = corner[0] === "t";
+        const isLeftCorner = corner[1] === "l";
+        const panelPosStyle = {
+          left: isLeftCorner ? 16 : "auto",
+          right: isLeftCorner ? "auto" : 16,
+          top: isTopCorner ? 74 : "auto",
+          bottom: isTopCorner ? "auto" : 78,
+          transformOrigin: (isTopCorner ? "top " : "bottom ") + (isLeftCorner ? "left" : "right"),
+        };
 
         const panel = open
           ? React.createElement(
@@ -2201,6 +2392,7 @@
                 className: "lc-panel lc-panel-in",
                 style: {
                   ...S.panel,
+                  ...panelPosStyle,
                   background: panelBg,
                   boxShadow: panelShadow,
                   color: textMain,
@@ -2219,7 +2411,7 @@
                 "div",
                 {
                   ref: scrollRef, className: "lc-scroll",
-                  style: { ...S.panelScroll, paddingBottom: skin.deco === "snow" ? 28 : 0 },
+                  style: { ...S.panelScroll, paddingBottom: skin.deco === "snow" ? 30 : 12 },
                 },
                 React.createElement(
                   "div",
@@ -2245,6 +2437,31 @@
                       },
                       selWeekdayBadge,
                     ),
+                    selInfo.off
+                      ? React.createElement(
+                          "span",
+                          {
+                            style: {
+                              ...S.headWeekPill,
+                              background: badgeBg,
+                              color: badgeFg,
+                            },
+                          },
+                          t("offBadge", { name: t("holiday." + selInfo.off.key) }),
+                        )
+                      : selInfo.work
+                        ? React.createElement(
+                            "span",
+                            {
+                              style: {
+                                ...S.headWeekPill,
+                                background: workBg,
+                                color: workFg,
+                              },
+                            },
+                            t("workBadge"),
+                          )
+                        : null,
                   ),
                   React.createElement(
                     "div",
@@ -2318,7 +2535,10 @@
                       type: "button",
                       style: {
                         ...S.navBtn, ...S.navTodayBtn,
-                        color: textSoft, border: "1px solid " + divider,
+                        color: isAtToday ? textMuted : accent,
+                        background: isAtToday ? "transparent" : accentSoft,
+                        border: "1px solid " + (isAtToday ? divider : accent),
+                        opacity: isAtToday ? 0.55 : 1,
                       },
                       className: "lc-nav-btn",
                       onClick: () => {
@@ -2327,6 +2547,23 @@
                       },
                     },
                     t("today"),
+                  ),
+                  React.createElement(
+                    "button",
+                    {
+                      type: "button",
+                      style: {
+                        ...S.navBtn, ...S.navArrowBtn,
+                        color: showSettings ? accent : textSoft,
+                        background: showSettings ? accentSoft : "transparent",
+                      },
+                      className: "lc-nav-btn",
+                      "aria-label": t("settingsBtn"),
+                      "aria-expanded": showSettings,
+                      title: t("settingsBtn"),
+                      onClick: () => setShowSettings((v) => !v),
+                    },
+                    React.createElement(PaletteIcon, null),
                   ),
                   React.createElement(
                     "button",
@@ -2345,6 +2582,150 @@
                     React.createElement(Chevron, { dir: zoom === "day" ? "down" : "right" }),
                   ),
                 ),
+                showSettings
+                  ? React.createElement(
+                      "div",
+                      {
+                        key: "settings-drawer",
+                        className: "lc-in-fade",
+                        style: {
+                          margin: "2px 12px 6px", padding: "8px 10px", borderRadius: 12,
+                          background: surfaceBg, border: "1px solid " + divider,
+                          display: "flex", flexDirection: "column", gap: 7,
+                        },
+                      },
+                      React.createElement(
+                        "div",
+                        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 } },
+                        React.createElement(
+                          "span",
+                          { style: { fontSize: 10.5, fontWeight: 600, color: textMuted, whiteSpace: "nowrap" } },
+                          t("skinLabel") + " · " + activeSkinName,
+                        ),
+                        React.createElement(
+                          "div",
+                          { style: S.skinRight },
+                          SKIN_ORDER.map((key) => {
+                            const isSelected = skinPref === key;
+                            if (key === "auto") {
+                              return React.createElement(
+                                "button",
+                                {
+                                  key: "skauto", type: "button",
+                                  "aria-label": t("skin.auto"),
+                                  "aria-pressed": isSelected,
+                                  title: t("skinAutoHint"),
+                                  className: "lc-nav-btn",
+                                  onClick: () => chooseSkin("auto"),
+                                  style: {
+                                    appearance: "none", cursor: "pointer", font: "inherit",
+                                    fontSize: 10, fontWeight: 600, borderRadius: 999, padding: "2px 7px",
+                                    border: "1px solid " + (isSelected ? accent : divider),
+                                    background: isSelected ? accentSoft : "transparent",
+                                    color: isSelected ? accent : textSoft,
+                                  },
+                                },
+                                t("skin.auto"),
+                              );
+                            }
+                            const sk = SKINS[key];
+                            const dotCol = key === "christmas" ? xmasPal.dot : sk.dot;
+                            const label = isZhLocale ? sk.labelZh : sk.labelEn;
+                            return React.createElement(
+                              "button",
+                              {
+                                key: "sk" + key, type: "button",
+                                "aria-label": label, "aria-pressed": isSelected, title: label,
+                                className: "lc-swatch",
+                                onClick: () => chooseSkin(key),
+                                style: {
+                                  width: 15, height: 15, borderRadius: "50%", padding: 0, cursor: "pointer",
+                                  border: isSelected ? "2px solid " + textMain : "1.5px solid " + (isLightSkin ? "rgba(26,43,66,0.22)" : "rgba(255,255,255,0.28)"),
+                                  background: dotCol,
+                                  boxShadow: isSelected ? "0 0 0 2px " + dotCol + "66" : "none",
+                                },
+                              },
+                            );
+                          }),
+                        ),
+                      ),
+                      skinKey === "christmas"
+                        ? React.createElement(
+                            "div",
+                            { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, paddingTop: 5, borderTop: "1px solid " + divider } },
+                            React.createElement(
+                              "div",
+                              { style: { display: "flex", alignItems: "center", gap: 6 } },
+                              React.createElement(
+                                "span",
+                                { style: { fontSize: 10, fontWeight: 600, color: textMuted, whiteSpace: "nowrap" } },
+                                t("xmasPaletteLabel") + " · " + (isZhLocale ? xmasPal.labelZh : xmasPal.labelEn),
+                              ),
+                              XMAS_PALETTE_ORDER.map((pk) => {
+                                const pObj = XMAS_PALETTES[pk];
+                                const selP = xmasPref === pk;
+                                const pLabel = isZhLocale ? pObj.labelZh : pObj.labelEn;
+                                return React.createElement(
+                                  "button",
+                                  {
+                                    key: "xp" + pk, type: "button",
+                                    "aria-label": pLabel, "aria-pressed": selP, title: pLabel,
+                                    className: "lc-swatch",
+                                    onClick: () => chooseXmasPalette(pk),
+                                    style: {
+                                      width: 14, height: 14, borderRadius: "50%", padding: 0, cursor: "pointer",
+                                      border: selP ? "2px solid " + textMain : "1.5px solid " + (isLightSkin ? "rgba(26,43,66,0.22)" : "rgba(255,255,255,0.28)"),
+                                      background: pObj.dot,
+                                      boxShadow: selP ? "0 0 0 2px " + pObj.dot + "66" : "none",
+                                    },
+                                  },
+                                );
+                              }),
+                            ),
+                            React.createElement("span", { style: { fontSize: 10, color: textMuted, whiteSpace: "nowrap" } }, t("xmasSweepHint")),
+                          )
+                        : null,
+                      React.createElement(
+                        "div",
+                        { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, paddingTop: 5, borderTop: "1px solid " + divider } },
+                        React.createElement(
+                          "div",
+                          { style: { display: "flex", alignItems: "center", gap: 5 } },
+                          React.createElement(
+                            "button",
+                            {
+                              type: "button", className: "lc-nav-btn", "aria-pressed": clockFmt.seconds,
+                              onClick: () => updateClockFmt({ seconds: !clockFmt.seconds }),
+                              style: {
+                                appearance: "none", cursor: "pointer", font: "inherit",
+                                fontSize: 10, fontWeight: 600, borderRadius: 999, padding: "2px 7px",
+                                border: "1px solid " + (clockFmt.seconds ? accent : divider),
+                                background: clockFmt.seconds ? accentSoft : "transparent",
+                                color: clockFmt.seconds ? accent : textSoft,
+                              },
+                            },
+                            t("showSeconds"),
+                          ),
+                          React.createElement(
+                            "button",
+                            {
+                              type: "button", className: "lc-nav-btn", "aria-pressed": clockFmt.compact,
+                              onClick: () => updateClockFmt({ compact: !clockFmt.compact }),
+                              style: {
+                                appearance: "none", cursor: "pointer", font: "inherit",
+                                fontSize: 10, fontWeight: 600, borderRadius: 999, padding: "2px 7px",
+                                border: "1px solid " + (clockFmt.compact ? accent : divider),
+                                background: clockFmt.compact ? accentSoft : "transparent",
+                                color: clockFmt.compact ? accent : textSoft,
+                              },
+                            },
+                            t("compactClock"),
+                          ),
+                        ),
+                        React.createElement("span", { style: { fontSize: 9.5, color: textMuted, whiteSpace: "nowrap" } }, t("dragHint")),
+                      ),
+                    )
+                  : null,
                 zoom === "day"
                   ? React.createElement(
                       "div",
@@ -2441,118 +2822,20 @@
                   React.createElement("div", { key: "q" + quoteIndex, className: "lc-quote-in", style: { ...S.quoteText, color: textMain } }, quoteText),
                   React.createElement("div", { style: { ...S.quoteSrc, color: textMuted } }, "— " + quoteSrc),
                 ),
-                skinKey === "christmas"
-                  ? React.createElement(
-                      "div",
-                      {
-                        key: "xmaspal",
-                        style: {
-                          display: "flex", alignItems: "center", justifyContent: "space-between",
-                          gap: 8, margin: "8px 12px 0", padding: "6px 2px 2px",
-                          borderTop: "1px solid " + divider,
-                        },
-                      },
-                      React.createElement(
-                        "div",
-                        { style: { display: "flex", alignItems: "center", gap: 6 } },
-                        React.createElement(
-                          "span",
-                          { style: { fontSize: 10, fontWeight: 600, color: textMuted, whiteSpace: "nowrap" } },
-                          t("xmasPaletteLabel") + " · " + (isZhLocale ? xmasPal.labelZh : xmasPal.labelEn),
-                        ),
-                        XMAS_PALETTE_ORDER.map((pk) => {
-                          const pObj = XMAS_PALETTES[pk];
-                          const selP = xmasPref === pk;
-                          const pLabel = isZhLocale ? pObj.labelZh : pObj.labelEn;
-                          return React.createElement(
-                            "button",
-                            {
-                              key: "xp" + pk, type: "button",
-                              "aria-label": pLabel, "aria-pressed": selP, title: pLabel,
-                              className: "lc-swatch",
-                              onClick: () => chooseXmasPalette(pk),
-                              style: {
-                                width: 14, height: 14, borderRadius: "50%", padding: 0, cursor: "pointer",
-                                border: selP ? "2px solid " + textMain : "1.5px solid " + (isLightSkin ? "rgba(26,43,66,0.22)" : "rgba(255,255,255,0.28)"),
-                                background: pObj.dot,
-                                boxShadow: selP ? "0 0 0 2px " + pObj.dot + "66" : "none",
-                              },
-                            },
-                          );
-                        }),
-                      ),
-                      React.createElement(
-                        "span",
-                        { style: { fontSize: 10, color: textMuted, whiteSpace: "nowrap", opacity: 0.85 } },
-                        t("xmasSweepHint"),
-                      ),
-                    )
-                  : null,
-                React.createElement(
-                  "div",
-                  { key: "skinrow", style: { ...S.skinRow, borderTop: "1px solid " + divider } },
-                  React.createElement(
-                    "span",
-                    { style: { fontSize: 10.5, fontWeight: 600, color: textMuted, whiteSpace: "nowrap" } },
-                    t("skinLabel") + " · " + activeSkinName,
-                  ),
-                  React.createElement(
-                    "div",
-                    { style: S.skinRight },
-                    SKIN_ORDER.map((key) => {
-                      const isSelected = skinPref === key;
-                      if (key === "auto") {
-                        return React.createElement(
-                          "button",
-                          {
-                            key: "skauto", type: "button",
-                            "aria-label": t("skin.auto"),
-                            "aria-pressed": isSelected,
-                            title: t("skinAutoHint"),
-                            className: "lc-nav-btn",
-                            onClick: () => chooseSkin("auto"),
-                            style: {
-                              appearance: "none", cursor: "pointer", font: "inherit",
-                              fontSize: 10, fontWeight: 600, borderRadius: 999, padding: "2px 7px",
-                              border: "1px solid " + (isSelected ? accent : divider),
-                              background: isSelected ? accentSoft : "transparent",
-                              color: isSelected ? accent : textSoft,
-                            },
-                          },
-                          t("skin.auto"),
-                        );
-                      }
-                      const sk = SKINS[key];
-                      const dotCol = key === "christmas" ? xmasPal.dot : sk.dot;
-                      const label = isZhLocale ? sk.labelZh : sk.labelEn;
-                      return React.createElement(
-                        "button",
-                        {
-                          key: "sk" + key, type: "button",
-                          "aria-label": label,
-                          "aria-pressed": isSelected,
-                          title: label,
-                          className: "lc-swatch",
-                          onClick: () => chooseSkin(key),
-                          style: {
-                            width: 16, height: 16, borderRadius: "50%", padding: 0, cursor: "pointer",
-                            border: isSelected ? "2px solid " + textMain : "1.5px solid " + (isLightSkin ? "rgba(26,43,66,0.22)" : "rgba(255,255,255,0.28)"),
-                            background: dotCol,
-                            boxShadow: isSelected
-                              ? "0 0 0 2px " + dotCol + "66, 0 2px 6px rgba(0,0,0,0.24)"
-                              : "inset 0 1px 1px rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.2)",
-                          },
-                        },
-                      );
-                    }),
-                  ),
-                ),
               ),
             )
           : null;
 
         const triggerStyle = {
           ...S.trigger,
+          ...(dragPos
+            ? { left: dragPos.x, top: dragPos.y, right: "auto", bottom: "auto", transition: "none", cursor: "grabbing" }
+            : {
+                left: isLeftCorner ? 16 : "auto",
+                right: isLeftCorner ? "auto" : 16,
+                top: isTopCorner ? 14 : "auto",
+                bottom: isTopCorner ? "auto" : 14,
+              }),
           color: textMain,
           background: skin.triggerBg || "var(--dsw-alias-button-floating-fill, var(--dsw-alias-bg-overlay))",
           boxShadow: isThemed
@@ -2604,13 +2887,18 @@
                 ".lc-snow{animation:lcSnow linear infinite}" +
                 "@keyframes lcSway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}" +
                 ".lc-sway{animation:lcSway 3.4s ease-in-out infinite}" +
-                "@media (prefers-reduced-motion:reduce){.lc-snow,.lc-sway,.lc-twinkle,.lc-panel-in,.lc-spin{animation:none!important}}",
+                "@keyframes lcGold{0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:0}12%{opacity:0.8}88%{opacity:0.75}100%{transform:translateY(520px) translateX(var(--lc-drift,18px)) rotate(280deg);opacity:0}}" +
+                ".lc-gold-flake{animation:lcGold linear infinite}" +
+                "@keyframes lcCloud{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}" +
+                ".lc-cloud{animation:lcCloud 6s ease-in-out infinite}" +
+                "@media (prefers-reduced-motion:reduce){.lc-snow,.lc-sway,.lc-twinkle,.lc-panel-in,.lc-spin,.lc-gold-flake,.lc-cloud{animation:none!important}}",
             ),
             React.createElement(
               "button",
               {
                 ref: triggerRef, type: "button", style: triggerStyle, className: "lc-trigger",
                 "aria-label": t("ariaTrigger"), "aria-expanded": open, onClick: toggle,
+                onPointerDown: onTriggerPointerDown,
                 "aria-haspopup": "dialog",
               },
               React.createElement(
@@ -2621,8 +2909,14 @@
               React.createElement(
                 "span",
                 { style: S.triggerCol },
-                React.createElement("span", { style: { ...S.triggerTime, color: textMain } }, pad(bj.hour) + ":" + pad(bj.minute)),
-                React.createElement("span", { style: { ...S.triggerDate, color: textSoft } }, triggerSub),
+                React.createElement(
+                  "span",
+                  { style: { ...S.triggerTime, color: textMain } },
+                  pad(bj.hour) + ":" + pad(bj.minute) + (clockFmt.seconds ? ":" + pad(bj.second) : ""),
+                ),
+                clockFmt.compact
+                  ? null
+                  : React.createElement("span", { style: { ...S.triggerDate, color: textSoft } }, triggerSub),
               ),
             ),
             panel,
